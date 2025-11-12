@@ -41,9 +41,6 @@
       "type": "decimal",
       "required": true
     },
-    "isPublished": {
-      "type": "boolean"
-    },
     "category": {
       "type": "relation",
       "relation": "manyToOne",
