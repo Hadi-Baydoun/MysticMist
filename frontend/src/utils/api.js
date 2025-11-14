@@ -4,21 +4,30 @@ export const getCategories = async () => {
   const res = await fetch(`${API_URL}/categories?populate=*`);
   if (!res.ok) throw new Error("Failed to load categories");
   const data = await res.json();
-  return data.data; // Strapi always returns { data: [...] }
+  return data.data;
 };
 
-export const getProducts = async ({ limit = 100, category } = {}) => {
-  const params = new URLSearchParams({
-    populate: "*",
-    "pagination[limit]": limit,
-  });
+export const getProducts = async ({ category, tags } = {}) => {
+  const params = new URLSearchParams();
+
+  params.append("populate[category]", "true");
+  params.append("populate[tags]", "true");
+  params.append("populate[special_tag]", "true");
+  params.append("populate[Images]", "true");
 
   if (category) {
     params.append("filters[category][slug][$eq]", category);
   }
+  if (tags) {
+    params.append("filters[tags][slug][$eq]", tags);
+  }
 
   const res = await fetch(`${API_URL}/products?${params.toString()}`);
-  if (!res.ok) throw new Error("Failed to load products");
+  if (!res.ok) {
+    const errorData = await res.json();
+    console.error("API Error:", errorData);
+    throw new Error("Failed to load products");
+  }
   const data = await res.json();
   return data.data;
 };
