@@ -5,6 +5,7 @@ import Testimonials from "../components/HomePage/Testimonials";
 import Favorites from "../components/HomePage/Favorites";
 import Category from "../components/HomePage/Category";
 import Statistics from "../components/HomePage/Statistics";
+import { BackToTop } from "../components/BackToTop";
 
 const Homepage = () => {
   return (
@@ -15,6 +16,7 @@ const Homepage = () => {
       <Favorites />
       <Testimonials />
       <Community />
+      <BackToTop />
     </div>
   );
 };

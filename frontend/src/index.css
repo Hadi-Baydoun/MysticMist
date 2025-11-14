@@ -197,3 +197,113 @@
 html {
   font-size: var(--font-size);
 }
+
+/* Custom Mystic Scrollbar  */
+@layer base {
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(161, 86, 180, 0.6) transparent;
+  }
+
+  /* Webkit browsers (Chrome, Safari, Edge) */
+  *::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+    border-left: 1px solid rgba(229, 198, 237, 0.15);
+    margin: 2px 0;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      #e5c6ed 0%,
+      #c8a2d0 30%,
+      #a156b4 70%,
+      #c8a2d0 100%
+    );
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background-clip: padding-box;
+    box-shadow: 0 0 12px rgba(161, 86, 180, 0.4),
+      inset 0 0 8px rgba(255, 255, 255, 0.15),
+      inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 40px;
+  }
+
+  *::-webkit-scrollbar-thumb::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    border-radius: 12px;
+    animation: shimmer-scrollbar 3s ease-in-out infinite;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      #a156b4 0%,
+      #c8a2d0 30%,
+      #e5c6ed 70%,
+      #c8a2d0 100%
+    );
+    box-shadow: 0 0 20px rgba(161, 86, 180, 0.7),
+      inset 0 0 12px rgba(255, 255, 255, 0.25),
+      inset 0 2px 6px rgba(255, 255, 255, 0.3);
+    transform: scaleX(1.15);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(
+      180deg,
+      #8a4a9a 0%,
+      #a156b4 30%,
+      #c8a2d0 70%,
+      #a156b4 100%
+    );
+    box-shadow: 0 0 30px rgba(161, 86, 180, 0.9),
+      inset 0 0 15px rgba(255, 255, 255, 0.35),
+      inset 0 2px 8px rgba(255, 255, 255, 0.4);
+    transform: scaleX(1.1);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Shimmer animation for scrollbar */
+  @keyframes shimmer-scrollbar {
+    0% {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+}

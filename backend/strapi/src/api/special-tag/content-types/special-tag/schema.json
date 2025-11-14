@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "special_tags",
+  "info": {
+    "singularName": "special-tag",
+    "pluralName": "special-tags",
+    "displayName": "Special Tags"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product",
+      "mappedBy": "special_tag"
+    }
+  }
+}

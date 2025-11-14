@@ -14,7 +14,12 @@
     "Images": {
       "type": "media",
       "multiple": true,
-      "allowedTypes": ["images", "files", "videos", "audios"]
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     },
     "Slug": {
       "type": "uid",
@@ -40,6 +45,20 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::category.category",
+      "inversedBy": "products"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tag.tag"
+    },
+    "Price_After_Sale": {
+      "type": "decimal"
+    },
+    "special_tag": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::special-tag.special-tag",
       "inversedBy": "products"
     }
   }

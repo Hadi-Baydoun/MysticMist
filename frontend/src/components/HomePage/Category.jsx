@@ -67,7 +67,7 @@ const Category = () => {
   }, []);
 
   return (
-    <section className="py-16 sm:py-24 lg:pt-32 lg:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-white via-[#a156b4]/5 to-white">
+    <section className="py-16 sm:py-24 lg:pt-32 lg:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-[#a156b4]/5 via-[#a156b4]/5 to-[#a156b4]/5">
       {/* Ambient background elements */}
       <Motion.div
         className="absolute top-20 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-[#a156b4]/5 rounded-full blur-3xl"
@@ -112,13 +112,19 @@ const Category = () => {
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4]" />
-            <p className="text-[#a156b4]/70 tracking-[0.2em] sm:tracking-[0.4em] uppercase text-xs sm:text-sm font-light">
+            <p
+              style={{ fontFamily: "var(--font-heading)" }}
+              className="text-[#a156b4]/70 tracking-[0.2em] sm:tracking-[0.4em] uppercase text-xs sm:text-sm font-light"
+            >
               Collections
             </p>
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4]" />
           </Motion.div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#a156b4] mb-4 sm:mb-6 leading-tight font-serif px-2">
+          <h2
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#a156b4] mb-4 sm:mb-6 leading-tight font-serif px-2"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
             Shop by Category
           </h2>
 
@@ -148,14 +154,23 @@ const Category = () => {
 
                   {/* Text Content */}
                   <div className="text-center space-y-1 sm:space-y-2">
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl text-[#a156b4] group-hover:text-[#8a4a9a] transition-colors duration-300 font-serif">
+                    <h3
+                      style={{ fontFamily: "var(--font-heading)" }}
+                      className="text-xl sm:text-2xl lg:text-3xl text-[#a156b4] group-hover:text-[#8a4a9a] transition-colors duration-300 font-serif"
+                    >
                       {collection.name}
                     </h3>
-                    <p className="text-[#a156b4]/60 font-light text-xs sm:text-sm px-2">
+                    <p
+                      style={{ fontFamily: "var(--font-heading)" }}
+                      className="text-[#a156b4]/60 font-light text-xs sm:text-sm px-2"
+                    >
                       {collection.description}
                     </p>
                     <div className="inline-flex items-center gap-2 text-[#a156b4] pt-1 sm:pt-2 transition-all duration-300 group-hover:gap-3">
-                      <span className="text-xs sm:text-sm tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <span
+                        style={{ fontFamily: "var(--font-heading)" }}
+                        className="text-xs sm:text-sm tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      >
                         Explore
                       </span>
                       <ArrowRight
@@ -233,7 +248,10 @@ const Category = () => {
                           {/* Shimmer effect */}
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a156b4]/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out rounded-full" />
 
-                          <span className="relative z-10 text-[#a156b4] text-sm font-semibold tracking-wider uppercase">
+                          <span
+                            style={{ fontFamily: "var(--font-heading)" }}
+                            className="relative z-10 text-[#a156b4] text-sm font-semibold tracking-wider uppercase"
+                          >
                             Explore
                           </span>
                         </div>
@@ -242,7 +260,10 @@ const Category = () => {
 
                     {/* Text Content */}
                     <div className="text-center space-y-2">
-                      <h3 className="text-3xl text-[#a156b4] group-hover:text-[#8a4a9a] transition-colors duration-300 font-serif">
+                      <h3
+                        style={{ fontFamily: "var(--font-heading)" }}
+                        className="text-3xl text-[#a156b4] group-hover:text-[#8a4a9a] transition-colors duration-300 font-serif"
+                      >
                         {collection.name}
                       </h3>
                     </div>

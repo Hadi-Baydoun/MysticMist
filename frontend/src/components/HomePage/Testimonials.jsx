@@ -61,6 +61,7 @@ const Testimonials = () => {
           <FadeInSection>
             <div className="text-center mb-20">
               <motion.p
+                style={{ fontFamily: "var(--font-heading)" }}
                 className="text-[#a156b4]/70 tracking-[0.3em] uppercase mb-4 font-body"
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 3, repeat: Infinity }}
@@ -107,7 +108,10 @@ const Testimonials = () => {
                       >
                         {testimonial.name}
                       </h4>
-                      <p className="text-sm text-gray-500 font-body">
+                      <p
+                        style={{ fontFamily: "var(--font-heading)" }}
+                        className="text-sm text-gray-500 font-body"
+                      >
                         {testimonial.location}
                       </p>
                     </div>
@@ -132,7 +136,7 @@ const Testimonials = () => {
                   </motion.div>
 
                   <p
-                    style={{ fontFamily: "var(--font-body)" }}
+                    style={{ fontFamily: "var(--font-heading)" }}
                     className="text-gray-700 leading-relaxed flex-1 italic font-light"
                   >
                     "{testimonial.quote}"
