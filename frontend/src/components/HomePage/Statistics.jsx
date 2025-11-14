@@ -78,11 +78,28 @@ const StatItem = ({ icon: Icon, value, label, delay }) => {
           type: "spring",
           bounce: 0.4,
         }}
-        className="text-6xl font-bold bg-gradient-to-br from-[#a156b4] via-[#C8A2D0] to-[#E5C6ED] bg-clip-text text-transparent"
+        className="relative inline-block text-6xl font-bold"
       >
-        <CountUp target={parseInt(value)} delay={delay} />
-        {value.includes("+") && "+"}
-        {value.includes("%") && "%"}
+        <span className="relative z-10 bg-gradient-to-br from-[#a156b4] via-[#C8A2D0] to-[#E5C6ED] bg-clip-text text-transparent">
+          <CountUp target={parseInt(value)} delay={delay} />
+          {value.includes("+") && "+"}
+          {value.includes("%") && "%"}
+        </span>
+        <span
+          className="absolute inset-0 z-20 pointer-events-none shimmer-overlay"
+          style={{
+            background:
+              "linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.7) 50%, transparent 60%)",
+            backgroundSize: "200% 100%",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+          }}
+        >
+          <CountUp target={parseInt(value)} delay={delay} />
+          {value.includes("+") && "+"}
+          {value.includes("%") && "%"}
+        </span>
       </motion.span>
       <p className="text-gray-700 text-lg font-medium">{label}</p>
     </motion.div>
@@ -112,21 +129,35 @@ const stats = [
 
 const Statistics = () => {
   return (
-    <section className="relative pt-28 pb-12 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#E5C6ED]/20 to-[#a156b4]/20 border border-[#E5C6ED]/30 mb-12"
-      >
-        <TrendingUp className="w-4 h-4 text-[#a156b4]" />
-        <span className="text-sm text-[#a156b4] font-semibold">
-          OUR ACHIEVEMENTS
-        </span>
-      </motion.div>
+    <>
+      <style>{`
+        @keyframes shimmer {
+          0% {
+            background-position: -200% 0;
+          }
+          100% {
+            background-position: 200% 0;
+          }
+        }
+        .shimmer-overlay {
+          animation: shimmer 3s ease-in-out infinite;
+        }
+      `}</style>
+      <section className="relative pt-28 pb-12 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.5 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#E5C6ED]/20 to-[#a156b4]/20 border border-[#E5C6ED]/30 mb-12"
+        >
+          <TrendingUp className="w-4 h-4 text-[#a156b4]" />
+          <span className="text-sm text-[#a156b4] font-semibold">
+            OUR ACHIEVEMENTS
+          </span>
+        </motion.div>
 
-      {/* <motion.h2
+        {/* <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2 }}
@@ -135,12 +166,13 @@ const Statistics = () => {
         Trusted by Thousands
       </motion.h2> */}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 max-w-5xl mx-auto mt-6">
-        {stats.map((stat, index) => (
-          <StatItem key={index} {...stat} />
-        ))}
-      </div>
-    </section>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 max-w-5xl mx-auto mt-6">
+          {stats.map((stat, index) => (
+            <StatItem key={index} {...stat} />
+          ))}
+        </div>
+      </section>
+    </>
   );
 };
 

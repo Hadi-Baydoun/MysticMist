@@ -1,30 +1,22 @@
-import React from "react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import React, { useMemo, useState, useEffect } from "react";
+import { motion as Motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { getCategories, getImageUrl } from "../../utils/api";
-
-function FadeInSection({ children, delay = 0 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-      transition={{ duration: 0.8, delay, ease: [0.25, 0.1, 0.25, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 const Category = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const sparkleConfigs = useMemo(
+    () =>
+      Array.from({ length: 50 }).map(() => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        delay: Math.random() * 5,
+        duration: 3 + Math.random() * 4,
+      })),
+    []
+  );
 
   // Fetch products and categories from Strapi
   useEffect(() => {
@@ -73,107 +65,195 @@ const Category = () => {
 
     loadData();
   }, []);
+
   return (
-    <>
-      {/* Featured Collections */}
-      <section className="py-32 px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-7xl mx-auto">
-          <FadeInSection>
-            <div className="text-center mb-20">
-              <motion.p
-                className="text-[#a156b4]/70 tracking-[0.3em] uppercase mb-4 font-body"
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity }}
+    <section className="py-16 sm:py-24 lg:pt-32 lg:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-white via-[#a156b4]/5 to-white">
+      {/* Ambient background elements */}
+      <Motion.div
+        className="absolute top-20 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-[#a156b4]/5 rounded-full blur-3xl"
+        animate={{
+          x: [0, 50, 0],
+          y: [0, 30, 0],
+        }}
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Floating Particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {sparkleConfigs.map((sparkle, i) => (
+          <Motion.div
+            key={i}
+            className="absolute w-3 h-3 bg-[#a156b4] rounded-full shadow-lg shadow-[#a156b4]/50"
+            style={{
+              left: `${sparkle.left}%`,
+              top: `${sparkle.top}%`,
+            }}
+            animate={{
+              y: [0, -50, 0],
+              opacity: [0, 0.9, 0],
+              scale: [0, 1.2, 0],
+            }}
+            transition={{
+              duration: sparkle.duration,
+              repeat: Infinity,
+              delay: sparkle.delay,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header */}
+        <div className="text-center mb-6 sm:mb-10 lg:mb-16 relative z-20">
+          <Motion.div
+            className="inline-flex items-center gap-2 mb-4 sm:mb-6"
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4]" />
+            <p className="text-[#a156b4]/70 tracking-[0.2em] sm:tracking-[0.4em] uppercase text-xs sm:text-sm font-light">
+              Collections
+            </p>
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4]" />
+          </Motion.div>
+
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#a156b4] mb-4 sm:mb-6 leading-tight font-serif px-2">
+            Shop by Category
+          </h2>
+
+          <div className="w-24 sm:w-32 h-0.5 bg-gradient-to-r from-transparent via-[#a156b4]/50 to-transparent mx-auto" />
+        </div>
+
+        {/* Mobile: Grid Layout */}
+        {!loading && collections.length > 0 && (
+          <div className="lg:hidden grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 w-full max-w-7xl mx-auto">
+            {collections.map((collection) => (
+              <div
+                key={collection.id}
+                className="block group  transition-transform duration-300 ease-out hover:-translate-y-3"
               >
-                Collections
-              </motion.p>
-              <h2
-                style={{ fontFamily: "var(--font-heading)" }}
-                className="text-5xl md:text-6xl text-[#a156b4] mb-6"
-              >
-                Shop by Category
-              </h2>
-              <motion.div
-                className="w-24 h-1 bg-gradient-to-r from-transparent via-[#E5C6ED] to-transparent mx-auto"
-                animate={{ scaleX: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </div>
-          </FadeInSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {collections.map((collection, index) => (
-              <FadeInSection key={collection.id} delay={index * 0.15}>
-                <Link to="/shop">
-                  <motion.div
-                    whileHover={{ y: -15, scale: 1.02 }}
-                    transition={{ duration: 0.4, type: "spring" }}
-                    className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#E5C6ED]/10 to-[#a156b4]/5 shadow-lg hover:shadow-2xl"
-                  >
-                    <div className="aspect-[4/5] overflow-hidden">
-                      <motion.div
-                        whileHover={{ scale: 1.15, rotate: 2 }}
-                        transition={{ duration: 0.6 }}
-                      >
-                        <img
-                          src={collection.image}
-                          alt={collection.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </motion.div>
-                    </div>
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#a156b4]/80 via-[#a156b4]/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-
-                    {/* Animated shimmer */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      animate={{ x: ["-100%", "200%"] }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        repeatDelay: 2,
-                      }}
+                <div className="relative w-full max-w-xs mx-auto sm:max-w-none transition-transform duration-300 ease-out group-hover:-translate-y-5 group-hover:scale-105">
+                  {/* Image Container */}
+                  <div className="relative aspect-[4/5] overflow-hidden mb-4 sm:mb-5 rounded-lg shadow-xl sm:shadow-2xl border-2 sm:border-4 border-white">
+                    <img
+                      src={collection.image}
+                      alt={collection.name}
+                      className="w-full h-full object-cover "
                     />
 
-                    <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                      <motion.p
-                        className="text-sm tracking-wider uppercase mb-2 text-[#E5C6ED] font-body"
-                        animate={{ opacity: [0.7, 1, 0.7] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                      >
-                        {collection.count}
-                      </motion.p>
-                      <h3
-                        style={{ fontFamily: "var(--font-heading)" }}
-                        className="text-3xl md:text-4xl mb-3"
-                      >
-                        {collection.name}
-                      </h3>
-                      <p className="text-white/80 mb-4 font-body font-light">
-                        {collection.description}
-                      </p>
-                      <motion.div
-                        className="flex items-center text-[#E5C6ED]"
-                        whileHover={{ x: 5 }}
-                      >
-                        <span className="mr-2 font-body">Explore</span>
-                        <motion.div
-                          animate={{ x: [0, 5, 0] }}
-                          transition={{ duration: 1, repeat: Infinity }}
-                        >
-                          <ArrowRight className="w-5 h-5" />
-                        </motion.div>
-                      </motion.div>
+                    <div className="absolute inset-0 bg-[#a156b4]/0 group-hover:bg-[#a156b4]/10 transition-colors duration-500" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 -translate-x-full group-hover:opacity-100 group-hover:translate-x-full transition-all duration-700" />
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="text-center space-y-1 sm:space-y-2">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl text-[#a156b4] group-hover:text-[#8a4a9a] transition-colors duration-300 font-serif">
+                      {collection.name}
+                    </h3>
+                    <p className="text-[#a156b4]/60 font-light text-xs sm:text-sm px-2">
+                      {collection.description}
+                    </p>
+                    <div className="inline-flex items-center gap-2 text-[#a156b4] pt-1 sm:pt-2 transition-all duration-300 group-hover:gap-3">
+                      <span className="text-xs sm:text-sm tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Explore
+                      </span>
+                      <ArrowRight
+                        className="w-4 h-4 sm:w-5 sm:h-5 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1"
+                        strokeWidth={1.5}
+                      />
                     </div>
-                  </motion.div>
-                </Link>
-              </FadeInSection>
+                  </div>
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-[#a156b4] w-0 group-hover:w-16 sm:group-hover:w-20 transition-all duration-500" />
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-    </>
+        )}
+
+        {/* Desktop: Fan Layout */}
+        {!loading && collections.length > 0 && (
+          <div className="hidden lg:block relative h-[500px] xl:h-[600px] lg:mt-[-2rem] w-full max-w-7xl mx-auto flex items-end justify-center">
+            {collections.map((collection, index) => {
+              // Calculate rotation and position for fan effect
+              const rotations = [-12, 0, 12];
+              const rotation = rotations[index];
+              // Responsive spacing for fan effect
+              const translateX = index === 0 ? -200 : index === 2 ? 200 : 0;
+
+              return (
+                <div
+                  key={collection.id}
+                  className="block group absolute bottom-0  transition-transform duration-300 ease-out hover:-translate-y-4"
+                  style={{
+                    left: "50%",
+                    transform: `translateX(calc(-50% + ${translateX}px))`,
+                    zIndex: index === 1 ? 20 : index === 0 ? 10 : 5,
+                  }}
+                >
+                  <div
+                    className="relative w-72 xl:w-80  transition-transform duration-300 ease-out group-hover:-translate-y-16 group-hover:scale-110"
+                    style={{
+                      transformOrigin: "bottom center",
+                      transform: `rotate(${rotation}deg)`,
+                    }}
+                  >
+                    {/* Image Container */}
+                    <div className="relative aspect-[4/5] cursor-pointer overflow-hidden mb-5 rounded-lg shadow-2xl border-4 border-white">
+                      <img
+                        src={collection.image}
+                        alt={collection.name}
+                        className="w-full h-full object-cover"
+                      />
+
+                      <div className="absolute inset-0 bg-[#a156b4]/0 group-hover:bg-[#a156b4]/10 transition-colors duration-500" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 -translate-x-full group-hover:opacity-100 group-hover:translate-x-full transition-all duration-700" />
+                    </div>
+
+                    <div
+                      className="absolute top-0 right-0 pointer-events-none z-20 opacity-0 group-hover:opacity-100 transition-all duration-500"
+                      style={{ transform: "translate(50%, -50%)" }}
+                    >
+                      {/* "Explore" Button */}
+                      <Motion.div
+                        className="absolute -top-2 -right-2"
+                        initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                          transition: {
+                            delay: 0.3,
+                            duration: 0.4,
+                            ease: "easeOut",
+                          },
+                        }}
+                      >
+                        <div className="relative bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-xl border-2 border-[#a156b4]/50 flex items-center gap-2 group-hover:border-[#a156b4] transition-all duration-300 overflow-hidden">
+                          {/* Shimmer effect */}
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a156b4]/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out rounded-full" />
+
+                          <span className="relative z-10 text-[#a156b4] text-sm font-semibold tracking-wider uppercase">
+                            Explore
+                          </span>
+                        </div>
+                      </Motion.div>
+                    </div>
+
+                    {/* Text Content */}
+                    <div className="text-center space-y-2">
+                      <h3 className="text-3xl text-[#a156b4] group-hover:text-[#8a4a9a] transition-colors duration-300 font-serif">
+                        {collection.name}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
