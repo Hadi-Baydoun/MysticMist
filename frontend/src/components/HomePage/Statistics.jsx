@@ -78,6 +78,7 @@ const StatItem = ({ icon: Icon, value, label, delay }) => {
           type: "spring",
           bounce: 0.4,
         }}
+        style={{ fontFamily: "var(--font-heading)" }}
         className="relative inline-block text-6xl font-bold"
       >
         <span className="relative z-10 bg-gradient-to-br from-[#a156b4] via-[#C8A2D0] to-[#E5C6ED] bg-clip-text text-transparent">
@@ -88,6 +89,7 @@ const StatItem = ({ icon: Icon, value, label, delay }) => {
         <span
           className="absolute inset-0 z-20 pointer-events-none shimmer-overlay"
           style={{
+            fontFamily: "var(--font-heading)",
             background:
               "linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.7) 50%, transparent 60%)",
             backgroundSize: "200% 100%",
@@ -101,7 +103,12 @@ const StatItem = ({ icon: Icon, value, label, delay }) => {
           {value.includes("%") && "%"}
         </span>
       </motion.span>
-      <p className="text-gray-700 text-lg font-medium">{label}</p>
+      <p
+        style={{ fontFamily: "var(--font-heading)" }}
+        className="text-gray-700 text-lg font-medium"
+      >
+        {label}
+      </p>
     </motion.div>
   );
 };
@@ -143,7 +150,7 @@ const Statistics = () => {
           animation: shimmer 3s ease-in-out infinite;
         }
       `}</style>
-      <section className="relative pt-28 pb-12 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
+      <section className="relative pt-28 pb-0 px-4 sm:px-6 lg:px-8 text-center bg-gradient-to-b from-[#a156b4]/5 via-[#a156b4]/5 to-[#a156b4]/5 overflow-hidden pb-8">
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -152,21 +159,15 @@ const Statistics = () => {
           className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#E5C6ED]/20 to-[#a156b4]/20 border border-[#E5C6ED]/30 mb-12"
         >
           <TrendingUp className="w-4 h-4 text-[#a156b4]" />
-          <span className="text-sm text-[#a156b4] font-semibold">
+          <span
+            style={{ fontFamily: "var(--font-heading)" }}
+            className="text-sm text-[#a156b4] font-semibold"
+          >
             OUR ACHIEVEMENTS
           </span>
         </motion.div>
 
-        {/* <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-        className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-[#a156b4] via-[#C8A2D0] to-[#E5C6ED] bg-clip-text text-transparent mb-12"
-      >
-        Trusted by Thousands
-      </motion.h2> */}
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 max-w-5xl mx-auto mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 max-w-5xl bg-transparent mx-auto">
           {stats.map((stat, index) => (
             <StatItem key={index} {...stat} />
           ))}

@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, useInView } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
 import { getProducts, getImageUrl } from "../../utils/api";
 
@@ -76,17 +76,28 @@ const Favorites = () => {
   return (
     <>
       {/* Featured Products */}
-      <section className="py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#E5C6ED]/10 to-white relative">
+      <section className="py-32 px-4 sm:px-6 lg:px-8 bg-[#F5F5F5] relative">
         <div className="max-w-7xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-20">
-              <motion.p
-                className="text-[#a156b4]/70 tracking-[0.3em] uppercase mb-4 font-body"
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+              <motion.div
+                className="inline-flex items-center gap-2 mb-4 sm:mb-6"
+                animate={{ y: [0, -5, 0] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               >
-                Bestsellers
-              </motion.p>
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4]" />
+                <p
+                  style={{ fontFamily: "var(--font-heading)" }}
+                  className="text-[#a156b4]/70 tracking-[0.2em] sm:tracking-[0.4em] uppercase text-xs sm:text-sm font-light"
+                >
+                  Bestsellers
+                </p>
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4]" />
+              </motion.div>
               <h2
                 style={{ fontFamily: "var(--font-heading)" }}
                 className="text-5xl md:text-6xl text-[#a156b4] mb-6"
@@ -104,7 +115,12 @@ const Favorites = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {loading ? (
               <div className="col-span-full text-center py-12">
-                <p className="text-gray-500">Loading products from Strapi...</p>
+                <p
+                  style={{ fontFamily: "var(--font-heading)" }}
+                  className="text-gray-500"
+                >
+                  Loading products from Strapi...
+                </p>
               </div>
             ) : featuredProducts && featuredProducts.length > 0 ? (
               featuredProducts.map((product, index) => (
@@ -124,6 +140,7 @@ const Favorites = () => {
                         className="absolute top-4 left-4 z-10 px-4 py-2 rounded-full bg-[#E5C6ED] text-[#a156b4] text-sm backdrop-blur-sm font-body"
                         animate={{ scale: [1, 1.05, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
+                        style={{ fontFamily: "var(--font-heading)" }}
                       >
                         {product.badge}
                       </motion.div>
@@ -163,7 +180,10 @@ const Favorites = () => {
                     </div>
 
                     <div className="text-center">
-                      <p className="text-sm text-[#a156b4]/70 uppercase tracking-wider mb-2 font-body">
+                      <p
+                        style={{ fontFamily: "var(--font-heading)" }}
+                        className="text-sm text-[#a156b4]/70 uppercase tracking-wider mb-2 font-body"
+                      >
                         {product.category}
                       </p>
                       <h3
@@ -185,7 +205,10 @@ const Favorites = () => {
               ))
             ) : (
               <div className="col-span-full text-center py-12">
-                <p className="text-gray-500">
+                <p
+                  style={{ fontFamily: "var(--font-heading)" }}
+                  className="text-gray-500"
+                >
                   No products found. Please add products in Strapi.
                 </p>
               </div>
@@ -199,7 +222,10 @@ const Favorites = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <button className="bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] hover:from-[#a156b4] hover:to-[#E5C6ED] text-white px-12 py-6 rounded-full text-lg shadow-xl shadow-[#E5C6ED]/40 font-body">
+                  <button
+                    style={{ fontFamily: "var(--font-heading)" }}
+                    className="bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] hover:from-[#a156b4] hover:to-[#E5C6ED] text-white px-12 py-6 rounded-full text-lg shadow-xl shadow-[#E5C6ED]/40 font-body"
+                  >
                     View All Products
                     <motion.div
                       className="inline-block ml-2"

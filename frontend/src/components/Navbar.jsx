@@ -34,81 +34,59 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
-        <div className="flex justify-between items-center h-24">
-          {/* Logo with Animation */}
-          <Link to="/" className="flex items-center group relative">
+        <div className="flex justify-between items-center h-24 relative">
+          {/* Logo with Animation - Fixed width to prevent nav shift */}
+          <Link
+            to="/"
+            className="flex items-center group relative w-48 md:w-56"
+          >
             <AnimatePresence mode="wait">
               {!scrolled ? (
-                // Typed Text - When at top
                 <motion.div
                   key="text-logo"
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8, rotateY: 90 }}
-                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="relative"
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.2, ease: "easeInOut" }}
+                  className="absolute w-full"
                 >
                   <h1
                     style={{ fontFamily: "var(--font-heading)" }}
-                    className="text-2xl md:text-3xl  bg-clip-text text-[#a156b4] font-bold tracking-wider"
+                    className="text-2xl md:text-3xl font-bold tracking-wider relative overflow-hidden inline-block"
                   >
-                    MYSTIC MIST
+                    <span className="relative inline-block text-[#a156b4] bg-clip-text">
+                      MYSTIC MIST
+                    </span>
                   </h1>
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-[#E5C6ED]/20 to-[#a156b4]/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"
-                    animate={{
-                      scale: [1, 1.3, 1],
-                    }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                  />
                 </motion.div>
               ) : (
-                // M Logo - When scrolled
                 <motion.div
                   key="m-logo"
-                  initial={{ opacity: 0, scale: 0.8, rotateY: -90 }}
-                  animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="relative"
+                  transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="absolute w-full flex items-center justify-start"
                 >
-                  {logoImage ? (
-                    <motion.img
-                      src={logoImage}
-                      alt="MysticMist"
-                      className="h-16 w-auto object-contain"
-                      whileHover={{ scale: 1.05, rotate: -3 }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  ) : (
-                    <motion.div
-                      className="h-16 w-16 rounded-full bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] flex items-center justify-center text-white font-bold text-2xl"
-                      whileHover={{ scale: 1.05, rotate: -3 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      M
-                    </motion.div>
-                  )}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-[#E5C6ED]/20 to-[#a156b4]/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"
-                    animate={{
-                      scale: [1, 1.2, 1],
-                    }}
-                    transition={{ duration: 2, repeat: Infinity }}
+                  <img
+                    src={logoImage}
+                    alt="MysticMist"
+                    className="h-16 w-auto object-contain"
                   />
                 </motion.div>
               )}
             </AnimatePresence>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-10">
+          {/* Desktop Navigation - Centered */}
+          <nav className="hidden lg:flex items-center space-x-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link, index) => (
               <Link key={link.path} to={link.path} className="relative group">
                 <motion.span
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * index }}
+                  style={{ fontFamily: "var(--font-heading)" }}
                   className={`text-sm tracking-wider uppercase transition-colors font-body ${
                     location.pathname === link.path
                       ? "text-purple-700 font-medium"
@@ -212,6 +190,7 @@ export function Navbar() {
                   <Link
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
+                    style={{ fontFamily: "var(--font-heading)" }}
                     className={`block py-3 px-6 rounded-xl text-lg transition-all font-body ${
                       location.pathname === link.path
                         ? "bg-gradient-to-r from-[#E5C6ED]/30 to-[#a156b4]/20 text-purple-900 shadow-sm"
@@ -229,10 +208,13 @@ export function Navbar() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.5 }}
+                  style={{ fontFamily: "var(--font-heading)" }}
                   className="w-full flex items-center space-x-3 py-3 px-6 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors font-body"
                 >
                   <Heart className="w-5 h-5" />
-                  <span>Wishlist (0)</span>
+                  <span style={{ fontFamily: "var(--font-heading)" }}>
+                    Wishlist (0)
+                  </span>
                 </motion.button>
               </div>
             </nav>

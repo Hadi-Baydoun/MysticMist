@@ -130,7 +130,10 @@ export function Hero() {
               <motion.div>
                 <Sparkles className="w-4 h-4 text-[#E5C6ED]" />
               </motion.div>
-              <span className="text-sm text-white/90 font-medium tracking-wide">
+              <span
+                style={{ fontFamily: "var(--font-heading)" }}
+                className="text-sm text-white/90 font-medium tracking-wide"
+              >
                 Premium Fragrance Collection
               </span>
             </motion.div>
@@ -145,6 +148,7 @@ export function Hero() {
                 delay: 0.3,
                 ease: [0.16, 1, 0.3, 1],
               }}
+              style={{ fontFamily: "var(--font-heading)" }}
               className="text-6xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.95] tracking-tight font-bold"
             >
               {heroSlides[currentSlide].title.split(" ").map((word, i) => (
@@ -166,6 +170,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.7 }}
+              style={{ fontFamily: "var(--font-heading)" }}
               className="text-xl md:text-2xl text-white/80 mb-12 font-light tracking-wide max-w-2xl"
             >
               {heroSlides[currentSlide].subtitle}
@@ -191,7 +196,9 @@ export function Hero() {
                 />
 
                 <span className="relative flex items-center justify-center space-x-2">
-                  <span>{heroSlides[currentSlide].cta}</span>
+                  <span style={{ fontFamily: "var(--font-heading)" }}>
+                    {heroSlides[currentSlide].cta}
+                  </span>
                   <motion.div
                     animate={{ x: [0, 5, 0] }}
                     transition={{

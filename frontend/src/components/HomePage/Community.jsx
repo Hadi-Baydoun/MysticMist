@@ -52,7 +52,10 @@ const Community = () => {
                   @mystic.mist.lb
                 </h2>
               </div>
-              <p className="text-gray-600 text-lg font-body">
+              <p
+                style={{ fontFamily: "var(--font-heading)" }}
+                className="text-gray-600 text-lg font-body"
+              >
                 Join our fragrance community
               </p>
             </div>
@@ -97,7 +100,10 @@ const Community = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <button className="border-2 border-[#E5C6ED] text-[#a156b4] hover:bg-[#E5C6ED]/10 px-10 py-6 rounded-full text-lg font-body">
+                  <button
+                    style={{ fontFamily: "var(--font-heading)" }}
+                    className="border-2 border-[#E5C6ED] text-[#a156b4] hover:bg-[#E5C6ED]/10 px-10 py-6 rounded-full text-lg font-body"
+                  >
                     Follow Us on Instagram
                     <Instagram className="w-5 h-5 ml-2" />
                   </button>
