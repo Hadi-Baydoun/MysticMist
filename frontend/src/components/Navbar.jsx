@@ -174,15 +174,6 @@ export function Navbar() {
               </motion.span>
               <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
             </motion.button>
-            {/* Account */}
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="hidden md:block relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
-            >
-              <User className="w-6 h-6" />
-              <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
-            </motion.button>
 
             {/* Mobile Menu Button */}
             <motion.button
@@ -234,15 +225,6 @@ export function Navbar() {
 
               {/* Mobile Actions */}
               <div className="pt-4 border-t border-purple-100 space-y-2">
-                <motion.button
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="w-full flex items-center space-x-3 py-3 px-6 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors font-body"
-                >
-                  <User className="w-5 h-5" />
-                  <span>Account</span>
-                </motion.button>
                 <motion.button
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
