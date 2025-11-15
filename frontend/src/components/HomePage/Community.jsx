@@ -2,16 +2,11 @@ import React from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Instagram } from "lucide-react";
-import { ArrowRight, Sparkles, Tag } from "lucide-react";
+import { useState, useEffect } from "react";
 
-const instagramPosts = [
-  "https://images.unsplash.com/photo-1713999327513-1f45210c47ce?w=400",
-  "https://images.unsplash.com/photo-1582616698198-f978da534162?w=400",
-  "https://images.unsplash.com/photo-1629380108574-40c083555579?w=400",
-  "https://images.unsplash.com/photo-1668025757022-a75458371576?w=400",
-  "https://images.unsplash.com/photo-1759794108525-94ff060da692?w=400",
-  "https://images.unsplash.com/photo-1569385210018-127685230669?w=400",
-];
+import { ArrowRight, Sparkles } from "lucide-react";
+import { getInstagramPosts } from "../../utils/api";
+
 function FadeInSection({ children, delay = 0 }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
@@ -28,6 +23,27 @@ function FadeInSection({ children, delay = 0 }) {
   );
 }
 const Community = () => {
+  const [instagramPosts, setInstagramPosts] = useState([]);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+
+  useEffect(() => {
+    getInstagramPosts().then((data) => {
+
+      // Sort by createdAt (newest first) and take only the latest 6
+      const sortedPosts = [...data]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .slice(0, 6);
+      setInstagramPosts(sortedPosts);
+    });
+  }, []);
+
+  const getImageUrl = (image) => {
+    if (!image?.url) return null;
+    const API_URL =
+      import.meta.env.VITE_STRAPI_URL || "http://localhost:1339/api";
+    const BASE_URL = API_URL.replace("/api", "");
+    return image.url.startsWith("http") ? image.url : `${BASE_URL}${image.url}`;
+  };
   return (
     <>
       {/* Instagram Feed */}
@@ -121,7 +137,11 @@ const Community = () => {
           {/* Instagram Grid - Creative Masonry-style Layout */}
           <div className="relative">
             {/* Grid Container with Staggered Animation */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div
+              className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 transition-all duration-300 ${
+                hoveredIndex !== null ? "gap-6" : ""
+              }`}
+            >
               {instagramPosts.map((post, index) => (
                 <FadeInSection key={index} delay={index * 0.08}>
                   <motion.div
@@ -139,10 +159,16 @@ const Community = () => {
                       zIndex: 20,
                       transition: { duration: 0.3 },
                     }}
-                    className="relative group"
+                    onMouseEnter={() => setHoveredIndex(index)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    className={`relative group transition-all duration-300 ${
+                      hoveredIndex !== null && hoveredIndex !== index
+                        ? "blur-sm opacity-70"
+                        : ""
+                    }`}
                   >
                     <a
-                      href="https://instagram.com/mystic.mist.lb"
+                      href={post.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block"
@@ -150,6 +176,16 @@ const Community = () => {
                       {/* Post Card */}
                       <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg group-hover:shadow-2xl transition-shadow duration-500">
                         {/* Image */}
+                        {getImageUrl(post.image) && (
+                          <img
+                            src={getImageUrl(post.image)}
+                            alt={
+                              post.image?.alternativeText ||
+                              `Instagram post ${index + 1}`
+                            }
+                            className="w-full h-full object-cover"
+                          />
+                        )}
 
                         {/* Gradient Overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#a156b4]/80 via-[#a156b4]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

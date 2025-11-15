@@ -68,7 +68,6 @@ const Testimonials = () => {
       try {
         setLoading(true);
         const testimonialsData = await getTestimonials();
-        console.log("testimonials:", testimonialsData);
 
         // Map the API response to match the component's expected format
         const mappedTestimonials = testimonialsData.map((testimonial) => {

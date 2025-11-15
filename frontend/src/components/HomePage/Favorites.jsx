@@ -39,7 +39,6 @@ const Favorites = () => {
         setLoading(true);
         const products = await getProducts({ limit: 100 });
 
-        console.log("products:", products);
 
         const mappedProducts = products
           .map((product) => {
