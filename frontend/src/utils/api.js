@@ -7,6 +7,20 @@ export const getCategories = async () => {
   return data.data;
 };
 
+export const getTestimonials = async () => {
+  const res = await fetch(`${API_URL}/testimonials?populate=*`);
+  if (!res.ok) throw new Error("Failed to load testimonials");
+  const data = await res.json();
+  return data.data;
+};
+
+export const getInstagramPosts = async () => {
+  const res = await fetch(`${API_URL}/instagram-posts?populate=*`);
+  if (!res.ok) throw new Error("Failed to load instagram posts");
+  const data = await res.json();
+  return data.data;
+};
+
 export const getProducts = async ({ category, tags } = {}) => {
   const params = new URLSearchParams();
 
