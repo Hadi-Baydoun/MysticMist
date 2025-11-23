@@ -9,6 +9,8 @@ import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import ProductDetails from "./pages/ProductDetails";
 import Footer from "./components/Footer";
+import { Toaster } from "sonner";
+
 function App() {
   return (
     <>
@@ -24,6 +26,20 @@ function App() {
           <Route path="/wishlist" element={<Wishlist />} />
         </Routes>
         <Footer />
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "#ffffff",
+              color: "#a156b4",
+              border: "1px solid #E5C6ED",
+              borderRadius: "12px",
+              boxShadow: "0 4px 12px rgba(161, 86, 180, 0.15)",
+            },
+            className: "sonner-toast",
+          }}
+          theme="light"
+        />
       </div>
     </>
   );

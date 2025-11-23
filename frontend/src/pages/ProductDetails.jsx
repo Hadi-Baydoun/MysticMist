@@ -13,13 +13,15 @@ import {
   Clock,
   Minus,
   Plus,
+  Trash2,
 } from "lucide-react";
 import { getProductById } from "../utils/api";
 import { useCart } from "../context/CartContext";
+import { toast } from "sonner";
 
 const ProductDetails = () => {
   const { id } = useParams();
-  const { addToCart } = useCart();
+  const { addToCart, removeFromCart, cart } = useCart();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -128,8 +130,23 @@ const ProductDetails = () => {
     }
   };
 
+  // Check if product is in cart
+  const isInCart = product
+    ? cart.some((item) => item.id === product.id)
+    : false;
+
+  const handleCartToggle = () => {
+    if (isInCart) {
+      removeFromCart(product.id);
+      toast.success("Item removed from cart");
+    } else {
+      addToCart(product, quantity);
+      toast.success("Item added successfully");
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#F5F5F5] pt-24 pb-12">
+    <div className="min-h-screen bg-[#F5F5F5] pt-40 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-8">
@@ -259,14 +276,24 @@ const ProductDetails = () => {
               </div>
 
               <button
-                onClick={() => {
-                  addToCart(product, quantity);
-                  // Optional: Add toast notification here
-                }}
-                className="flex-1 flex items-center justify-center gap-2 px-8 py-4 bg-[#a156b4] text-white rounded-full font-medium hover:bg-[#8e4a9f] transition-all shadow-lg shadow-[#a156b4]/20 active:scale-95"
+                onClick={handleCartToggle}
+                className={`flex-1 flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium transition-all shadow-lg active:scale-95 ${
+                  isInCart
+                    ? "bg-red-500 text-white hover:bg-red-600 shadow-red-500/20"
+                    : "bg-[#a156b4] text-white hover:bg-[#8e4a9f] shadow-[#a156b4]/20"
+                }`}
               >
-                <ShoppingCart className="w-5 h-5" />
-                <span>Add to Cart</span>
+                {isInCart ? (
+                  <>
+                    <Trash2 className="w-5 h-5" />
+                    <span>Remove from Cart</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-5 h-5" />
+                    <span>Add to Cart</span>
+                  </>
+                )}
               </button>
 
               <button className="p-4 border border-[#E5C6ED] rounded-full text-[#a156b4] hover:bg-[#E5C6ED]/10 transition-colors">
