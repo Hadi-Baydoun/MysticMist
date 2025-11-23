@@ -111,7 +111,7 @@ const Testimonials = () => {
   return (
     <>
       {/* Testimonials */}
-      <section className="py-32 px-4 sm:px-6 lg:px-8 relative bg-white">
+      <section className="py-32 px-4 sm:px-6 lg:px-8 relative lg:px-[10rem] bg-white">
         <div className="max-w-7xl mx-auto ">
           <FadeInSection>
             <div className="text-center mb-20">
@@ -153,6 +153,10 @@ const Testimonials = () => {
               spaceBetween={30}
               loop={true}
               grabCursor={true}
+              speed={600}
+              resistanceRatio={0.85}
+              observer={true}
+              observeParents={true}
               autoplay={{ delay: 4000, disableOnInteraction: false }}
               breakpoints={{
                 640: { slidesPerView: 2, spaceBetween: 20 },
@@ -164,9 +168,10 @@ const Testimonials = () => {
                 <SwiperSlide key={testimonial.id}>
                   <FadeInSection delay={index * 0.15}>
                     <motion.div
+                      layout={false}
                       whileHover={{ y: -12, scale: 1.02 }}
                       transition={{ duration: 0.2 }}
-                      className="group p-8 rounded-3xl bg-gradient-to-br from-white/80 to-[#E5C6ED]/20 backdrop-blur-sm border border-[#E5C6ED]/30 shadow-xl group-hover:shadow-[0_25px_50px_-12px_rgba(161,86,180,0.4)] transition-all duration-200 h-full flex flex-col"
+                      className="group motion-safe p-8 rounded-3xl bg-gradient-to-br from-white/80 to-[#E5C6ED]/20 backdrop-blur-sm border border-[#E5C6ED]/30 shadow-xl group-hover:shadow-[0_25px_50px_-12px_rgba(161,86,180,0.4)] transition-all duration-200 h-full flex flex-col"
                     >
                       <div className="flex items-center space-x-4 mb-6">
                         <motion.div

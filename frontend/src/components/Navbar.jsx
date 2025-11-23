@@ -3,10 +3,13 @@ import { ShoppingBag, Menu, X, Heart, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoImage from "../assets/logo.png";
+import { useCart } from "../context/CartContext";
+
 export function Navbar() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { cartCount } = useCart();
   const navLinks = [
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
@@ -135,23 +138,26 @@ export function Navbar() {
             </motion.button>
 
             {/* Cart */}
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
-            >
-              <ShoppingBag className="w-6 h-6" />
-              <motion.span
-                className="absolute -top-1 -right-1 bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
+            <Link to="/cart">
+              <motion.button
                 whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
               >
-                0
-              </motion.span>
-              <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
-            </motion.button>
+                <ShoppingBag className="w-6 h-6" />
+                <motion.span
+                  className="absolute -top-1 -right-1 bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  key={cartCount}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                >
+                  {cartCount}
+                </motion.span>
+                <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
+              </motion.button>
+            </Link>
 
             {/* Mobile Menu Button */}
             <motion.button

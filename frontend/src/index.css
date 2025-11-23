@@ -292,6 +292,39 @@ html {
     scroll-behavior: smooth;
   }
 
+  /* Performance optimizations for animations */
+  [data-framer-motion],
+  .motion-safe,
+  .swiper-wrapper,
+  .swiper-slide {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Optimize framer-motion elements */
+  [data-framer-component] {
+    will-change: transform, opacity;
+  }
+
+  /* Reduce reflows for animated elements */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-safe {
+      will-change: transform, opacity;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   /* Shimmer animation for scrollbar */
   @keyframes shimmer-scrollbar {
     0% {

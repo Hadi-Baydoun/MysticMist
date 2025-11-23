@@ -184,32 +184,26 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.9 }}
             >
               <motion.button
-                whileHover={{ scale: 1.05, y: -2 }}
+                style={{ fontFamily: "var(--font-heading)" }}
+                className="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#B57DC2] border-2 border-[#B57DC2] text-white rounded-full text-base sm:text-lg font-medium transition-all duration-300 hover:bg-[#B57DC2]/90 hover:shadow-lg hover:shadow-[#B57DC2]/30 overflow-hidden"
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative group bg-gradient-to-r from-[#E5C6ED] via-[#C8A2D0] to-[#a156b4] hover:from-[#a156b4] hover:via-[#C8A2D0] hover:to-[#E5C6ED] text-white px-12 py-5 rounded-full text-lg font-medium shadow-2xl shadow-[#E5C6ED]/40 overflow-hidden"
               >
-                {/* Button Glow Effect */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0"
-                  animate={{ x: ["-200%", "200%"] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                />
+                {/* Shimmer effect on hover */}
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5C6ED] group-hover:text-white transition-colors duration-300" />
 
-                <span className="relative flex items-center justify-center space-x-2">
-                  <span style={{ fontFamily: "var(--font-heading)" }}>
-                    {heroSlides[currentSlide].cta}
-                  </span>
-                  <motion.div
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <ArrowRight className="w-5 h-5" />
-                  </motion.div>
+                <span className="relative z-10">
+                  {heroSlides[currentSlide].cta}
                 </span>
+
+                <motion.div
+                  className="relative z-10"
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <ArrowRight className="w-5 h-5" />
+                </motion.div>
               </motion.button>
             </motion.div>
           </div>

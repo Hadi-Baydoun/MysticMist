@@ -1,4 +1,5 @@
 import React from "react";
+// eslint-disable-next-line no-unused-vars
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Instagram } from "lucide-react";
@@ -24,11 +25,9 @@ function FadeInSection({ children, delay = 0 }) {
 }
 const Community = () => {
   const [instagramPosts, setInstagramPosts] = useState([]);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
 
   useEffect(() => {
     getInstagramPosts().then((data) => {
-
       // Sort by createdAt (newest first) and take only the latest 6
       const sortedPosts = [...data]
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
@@ -47,7 +46,7 @@ const Community = () => {
   return (
     <>
       {/* Instagram Feed */}
-      <section className="py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-[#E5C6ED]/10 relative overflow-hidden">
+      <section className="py-12 pb-32 px-4 sm:px-6 lg:px-[11rem] bg-gradient-to-b from-white to-[#E5C6ED]/10 relative overflow-hidden">
         {/* Decorative Background Elements */}
         <div className="absolute top-20 left-10 w-64 h-64 bg-[#E5C6ED]/20 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-80 h-80 bg-[#a156b4]/10 rounded-full blur-3xl" />
@@ -85,7 +84,7 @@ const Community = () => {
               </div>
 
               {/* Title */}
-              <a
+              {/* <a
                 href="https://www.instagram.com/mystic.mist.lb"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -98,7 +97,7 @@ const Community = () => {
                 >
                   @mystic.mist.lb
                 </motion.h2>
-              </a>
+              </a> */}
 
               {/* Subtitle with Badge */}
               <div className="flex items-center justify-center space-x-3">
@@ -137,14 +136,11 @@ const Community = () => {
           {/* Instagram Grid - Creative Masonry-style Layout */}
           <div className="relative">
             {/* Grid Container with Staggered Animation */}
-            <div
-              className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 transition-all duration-300 ${
-                hoveredIndex !== null ? "gap-6" : ""
-              }`}
-            >
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {instagramPosts.map((post, index) => (
                 <FadeInSection key={index} delay={index * 0.08}>
                   <motion.div
+                    layout={false}
                     initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
                     animate={{ opacity: 1, scale: 1, rotate: 0 }}
                     transition={{
@@ -154,18 +150,11 @@ const Community = () => {
                       damping: 20,
                     }}
                     whileHover={{
-                      scale: 1.15,
-                      rotate: [0, -2, 2, 0],
+                      scale: 1.1,
                       zIndex: 20,
-                      transition: { duration: 0.3 },
                     }}
-                    onMouseEnter={() => setHoveredIndex(index)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    className={`relative group transition-all duration-300 ${
-                      hoveredIndex !== null && hoveredIndex !== index
-                        ? "blur-sm opacity-70"
-                        : ""
-                    }`}
+                    style={{ willChange: "transform" }}
+                    className="relative group"
                   >
                     <a
                       href={post.link}
@@ -174,7 +163,13 @@ const Community = () => {
                       className="block"
                     >
                       {/* Post Card */}
-                      <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg group-hover:shadow-2xl transition-shadow duration-500">
+                      <div
+                        className="relative aspect-square rounded-3xl overflow-hidden shadow-lg transition-shadow duration-300 group-hover:shadow-2xl"
+                        style={{
+                          transform: "translateZ(0)",
+                          willChange: "transform",
+                        }}
+                      >
                         {/* Image */}
                         {getImageUrl(post.image) && (
                           <img
@@ -183,29 +178,35 @@ const Community = () => {
                               post.image?.alternativeText ||
                               `Instagram post ${index + 1}`
                             }
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                            style={{ transform: "translateZ(0)" }}
                           />
                         )}
 
                         {/* Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#a156b4]/80 via-[#a156b4]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#a156b4]/80 via-[#a156b4]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                        {/* Shimmer Effect */}
-                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                        {/* Simplified Shimmer Effect */}
+                        <div
+                          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 overflow-hidden"
+                          style={{ transform: "translateZ(0)" }}
+                        >
                           <motion.div
                             className="absolute inset-0"
                             style={{
                               background:
-                                "linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%)",
+                                "linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%)",
+                              width: "200%",
+                              height: "200%",
                             }}
                             animate={{
-                              x: ["-100%", "200%"],
-                              y: ["-100%", "200%"],
+                              x: ["-100%", "100%"],
                             }}
                             transition={{
                               duration: 2,
                               repeat: Infinity,
-                              repeatDelay: 1,
+                              repeatDelay: 1.5,
+                              ease: "easeInOut",
                             }}
                           />
                         </div>
@@ -215,27 +216,31 @@ const Community = () => {
                           <motion.div
                             className="relative"
                             animate={{
-                              scale: [1, 1.2, 1],
+                              scale: [1, 1.15, 1],
                             }}
                             transition={{
                               duration: 1.5,
                               repeat: Infinity,
+                              ease: "easeInOut",
                             }}
+                            style={{ willChange: "transform" }}
                           >
                             {/* Outer Ring */}
                             <motion.div
                               className="absolute inset-0 -m-6 rounded-full border-2 border-white/50"
                               animate={{
-                                scale: [1, 1.5, 1],
+                                scale: [1, 1.4, 1],
                                 opacity: [0.5, 0, 0.5],
                               }}
                               transition={{
                                 duration: 2,
                                 repeat: Infinity,
+                                ease: "easeInOut",
                               }}
+                              style={{ willChange: "transform, opacity" }}
                             />
                             {/* Icon */}
-                            <div className="relative bg-white/20 backdrop-blur-md p-4 rounded-full">
+                            <div className="relative bg-white/20 backdrop-blur-sm p-4 rounded-full">
                               <Instagram className="w-8 h-8 text-white" />
                             </div>
                           </motion.div>
@@ -243,15 +248,16 @@ const Community = () => {
 
                         {/* Corner Sparkle */}
                         <motion.div
-                          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100"
+                          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                           animate={{
-                            rotate: [0, 180, 360],
-                            scale: [1, 1.3, 1],
+                            rotate: 360,
                           }}
                           transition={{
                             duration: 3,
                             repeat: Infinity,
+                            ease: "linear",
                           }}
+                          style={{ willChange: "transform" }}
                         >
                           <Sparkles className="w-5 h-5 text-white drop-shadow-lg" />
                         </motion.div>
@@ -271,33 +277,26 @@ const Community = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <motion.div
-                  whileHover={{ scale: 1.08, rotate: [0, -1, 1, 0] }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-block relative"
+                <motion.button
+                  style={{ fontFamily: "var(--font-heading)" }}
+                  className="group relative inline-flex items-center gap-3 px-8 py-4 bg-transparent border-2 border-[#a156b4] text-[#a156b4] rounded-full text-base sm:text-lg font-medium transition-all duration-300 hover:bg-[#a156b4] hover:text-white hover:shadow-lg hover:shadow-[#a156b4]/30 overflow-hidden"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  {/* Glowing Border Effect */}
-                  <motion.div
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E5C6ED] via-[#a156b4] to-[#E5C6ED] opacity-60 blur-xl"
-                    animate={{
-                      scale: [1, 1.1, 1],
-                      opacity: [0.4, 0.7, 0.4],
-                    }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                  />
+                  {/* Shimmer effect on hover */}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4] group-hover:text-white transition-colors duration-300" />
 
-                  <button className="relative bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] hover:from-[#a156b4] hover:to-[#E5C6ED] text-white px-12 py-7 rounded-full text-lg shadow-2xl font-body border-2 border-white/50">
-                    <Instagram className="w-6 h-6 mr-3" />
-                    Follow Us on Instagram
-                    <motion.div
-                      className="inline-block ml-3"
-                      animate={{ x: [0, 5, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >
-                      <ArrowRight className="w-5 h-5" />
-                    </motion.div>
-                  </button>
-                </motion.div>
+                  <span className="relative z-10">Follow Us on Instagram</span>
+
+                  <motion.div
+                    className="relative z-10"
+                    animate={{ x: [0, 4, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  >
+                    <ArrowRight className="w-5 h-5 text-[#a156b4] group-hover:text-white transition-colors duration-300" />
+                  </motion.div>
+                </motion.button>
               </a>
             </div>
           </FadeInSection>
