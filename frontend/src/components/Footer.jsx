@@ -93,7 +93,7 @@ function Footer() {
                   { to: "/", label: "Home" },
                   { to: "/about", label: "About Us" },
                   { to: "/shop", label: "Shop" },
-                  { to: "/contact", label: "Contact" },
+                  // { to: "/contact", label: "Contact" },
                 ].map((link) => (
                   <li key={link.to}>
                     <Link

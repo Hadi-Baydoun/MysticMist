@@ -17,7 +17,7 @@ export function Navbar() {
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
     { path: "/shop", label: "Shop" },
-    { path: "/contact", label: "Contact" },
+    // { path: "/contact", label: "Contact" },
   ];
 
   // Scroll to top function
@@ -93,7 +93,12 @@ export function Navbar() {
           {/* Desktop Navigation - Centered */}
           <nav className="hidden lg:flex items-center space-x-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link, index) => (
-              <Link key={link.path} to={link.path} onClick={scrollToTop} className="relative group">
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={scrollToTop}
+                className="relative group"
+              >
                 <motion.span
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -225,10 +230,13 @@ export function Navbar() {
 
               {/* Mobile Actions */}
               <div className="pt-4 border-t border-purple-100 space-y-2">
-                <Link to="/wishlist" onClick={() => {
-                  setMobileMenuOpen(false);
-                  scrollToTop();
-                }}>
+                <Link
+                  to="/wishlist"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    scrollToTop();
+                  }}
+                >
                   <motion.button
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
