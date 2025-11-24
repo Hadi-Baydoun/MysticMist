@@ -4,12 +4,15 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoImage from "../assets/logo.png";
 import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
 
 export function Navbar() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { cartCount } = useCart();
+  const { wishlist } = useWishlist();
+  const wishlistCount = wishlist.length;
   const navLinks = [
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
@@ -120,22 +123,25 @@ export function Navbar() {
           {/* Right Side Icons */}
           <div className="flex items-center space-x-4">
             {/* Wishlist */}
-            <motion.button
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              whileTap={{ scale: 0.95 }}
-              className="hidden md:block relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
-            >
-              <Heart className="w-6 h-6" />
-              <motion.span
-                className="absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 15 }}
+            <Link to="/wishlist">
+              <motion.button
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
+                className="hidden md:block relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
               >
-                0
-              </motion.span>
-              <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
-            </motion.button>
+                <Heart className="w-6 h-6" />
+                <motion.span
+                  className="absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  key={wishlistCount}
+                  transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                >
+                  {wishlistCount}
+                </motion.span>
+                <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
+              </motion.button>
+            </Link>
 
             {/* Cart */}
             <Link to="/cart">
@@ -210,18 +216,20 @@ export function Navbar() {
 
               {/* Mobile Actions */}
               <div className="pt-4 border-t border-purple-100 space-y-2">
-                <motion.button
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 }}
-                  style={{ fontFamily: "var(--font-heading)" }}
-                  className="w-full flex items-center space-x-3 py-3 px-6 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors font-body"
-                >
-                  <Heart className="w-5 h-5" />
-                  <span style={{ fontFamily: "var(--font-heading)" }}>
-                    Wishlist (0)
-                  </span>
-                </motion.button>
+                <Link to="/wishlist" onClick={() => setMobileMenuOpen(false)}>
+                  <motion.button
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 }}
+                    style={{ fontFamily: "var(--font-heading)" }}
+                    className="w-full flex items-center space-x-3 py-3 px-6 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors font-body"
+                  >
+                    <Heart className="w-5 h-5" />
+                    <span style={{ fontFamily: "var(--font-heading)" }}>
+                      Wishlist ({wishlistCount})
+                    </span>
+                  </motion.button>
+                </Link>
               </div>
             </nav>
           </motion.div>

@@ -17,11 +17,13 @@ import {
 } from "lucide-react";
 import { getProductById } from "../utils/api";
 import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
 import { toast } from "sonner";
 
 const ProductDetails = () => {
   const { id } = useParams();
   const { addToCart, removeFromCart, cart } = useCart();
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -142,6 +144,18 @@ const ProductDetails = () => {
     } else {
       addToCart(product, quantity);
       toast.success("Item added successfully");
+    }
+  };
+
+  const isWishlisted = product ? isInWishlist(product.id) : false;
+
+  const handleWishlistToggle = () => {
+    if (isWishlisted) {
+      removeFromWishlist(product.id);
+      toast.success("Item removed from wishlist");
+    } else {
+      addToWishlist(product);
+      toast.success("Item added to wishlist");
     }
   };
 
@@ -296,8 +310,17 @@ const ProductDetails = () => {
                 )}
               </button>
 
-              <button className="p-4 border border-[#E5C6ED] rounded-full text-[#a156b4] hover:bg-[#E5C6ED]/10 transition-colors">
-                <Heart className="w-5 h-5" />
+              <button
+                onClick={handleWishlistToggle}
+                className={`p-4 border border-[#E5C6ED] rounded-full transition-colors ${
+                  isWishlisted
+                    ? "bg-[#a156b4] text-white border-[#a156b4]"
+                    : "text-[#a156b4] hover:bg-[#E5C6ED]/10"
+                }`}
+              >
+                <Heart
+                  className={`w-5 h-5 ${isWishlisted ? "fill-current" : ""}`}
+                />
               </button>
             </div>
 

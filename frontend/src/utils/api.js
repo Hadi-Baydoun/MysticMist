@@ -224,3 +224,82 @@ export const deleteCart = async (cartId) => {
     throw error;
   }
 };
+
+// Wishlist API Functions
+
+export const getWishlist = async (sessionId) => {
+  try {
+    const res = await fetch(`${API_URL}/wishlists?sessionId=${sessionId}`);
+    if (!res.ok) return null;
+
+    const response = await res.json();
+
+    return response.data && response.data.length > 0 ? response.data[0] : null;
+  } catch (error) {
+    console.error("Error fetching wishlist:", error);
+    return null;
+  }
+};
+
+export const createWishlist = async (sessionId, items = []) => {
+  try {
+    const res = await fetch(`${API_URL}/wishlists`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        data: {
+          sessionId,
+          items,
+        },
+      }),
+    });
+    if (!res.ok) throw new Error("Failed to create wishlist");
+    const data = await res.json();
+    return data.data;
+  } catch (error) {
+    console.error("Error creating wishlist:", error);
+    throw error;
+  }
+};
+
+export const updateWishlist = async (wishlistId, items) => {
+  try {
+    const res = await fetch(`${API_URL}/wishlists/${wishlistId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        data: {
+          items,
+        },
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error("Failed to update wishlist");
+    }
+
+    const data = await res.json();
+    return data.data;
+  } catch (error) {
+    console.error("Error updating wishlist:", error);
+    throw error;
+  }
+};
+
+export const deleteWishlist = async (wishlistId) => {
+  try {
+    const res = await fetch(`${API_URL}/wishlists/${wishlistId}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) throw new Error("Failed to delete wishlist");
+    const data = await res.json();
+    return data.data;
+  } catch (error) {
+    console.error("Error deleting wishlist:", error);
+    throw error;
+  }
+};
