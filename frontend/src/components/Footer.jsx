@@ -34,7 +34,8 @@ function Footer() {
         const mappedCollections = categories.slice(0, 4).map((category) => {
           return {
             id: category.id,
-            name: category.name || "",
+            name: category.attributes?.name || category.name || "",
+            slug: category.attributes?.slug || category.slug || "",
           };
         });
 
@@ -61,7 +62,11 @@ function Footer() {
           {/* Brand Section */}
           <div className="col-span-2 sm:col-span-2 lg:col-span-5">
             <div>
-              <Link to="/" onClick={scrollToTop} className="inline-block mb-4 sm:mb-6 group">
+              <Link
+                to="/"
+                onClick={scrollToTop}
+                className="inline-block mb-4 sm:mb-6 group"
+              >
                 <img
                   src={logoImage}
                   alt="MysticMist"
@@ -124,7 +129,7 @@ function Footer() {
                   collections.map((collection) => (
                     <li key={collection.id}>
                       <Link
-                        to={`/shop?category=${collection.id}`}
+                        to={`/shop?category=${collection.slug}`}
                         onClick={scrollToTop}
                         className="group flex items-center cursor-pointer hover:text-purple-700 transition-colors"
                       >

@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { motion as Motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { getCategories, getImageUrl } from "../../utils/api";
 
 const Category = () => {
@@ -34,13 +35,13 @@ const Category = () => {
           if (category.Image) {
             if (category.Image.url) {
               // Direct url property
-              const url = category.Image.url;
-              imageUrl = url.startsWith("http")
-                ? url
-                : `http://localhost:1339${url}`;
+              imageUrl = getImageUrl(category.Image.url);
+            } else if (category.Image.data?.attributes?.url) {
+              // Nested data structure
+              imageUrl = getImageUrl(category.Image.data.attributes.url);
             } else {
               // Try getImageUrl format
-              imageUrl = getImageUrl({ data: category.Image });
+              imageUrl = getImageUrl(category.Image);
             }
           }
 
@@ -49,6 +50,7 @@ const Category = () => {
             name: category.name || "",
             description: category.description || "",
             image: imageUrl,
+            slug: category.attributes?.slug || category.slug || "",
             count: `${products.length} Product${
               products.length !== 1 ? "s" : ""
             }`,
@@ -135,8 +137,9 @@ const Category = () => {
         {!loading && collections.length > 0 && (
           <div className="lg:hidden grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 w-full max-w-7xl mx-auto">
             {collections.map((collection) => (
-              <div
+              <Link
                 key={collection.id}
+                to={`/shop?category=${collection.slug}`}
                 className="block group  transition-transform duration-300 ease-out hover:-translate-y-3"
               >
                 <div className="relative w-full max-w-xs mx-auto sm:max-w-none transition-transform duration-300 ease-out group-hover:-translate-y-5 group-hover:scale-105">
@@ -181,7 +184,7 @@ const Category = () => {
                   </div>
                   <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-[#a156b4] w-0 group-hover:w-16 sm:group-hover:w-20 transition-all duration-500" />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
@@ -197,8 +200,9 @@ const Category = () => {
               const translateX = index === 0 ? -200 : index === 2 ? 200 : 0;
 
               return (
-                <div
+                <Link
                   key={collection.id}
+                  to={`/shop?category=${collection.slug}`}
                   className="block group absolute bottom-0  transition-transform duration-300 ease-out hover:-translate-y-4"
                   style={{
                     left: "50%",
@@ -268,7 +272,7 @@ const Category = () => {
                       </h3>
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

@@ -6,7 +6,7 @@ import { Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
 
 import { ArrowRight, Sparkles } from "lucide-react";
-import { getInstagramPosts } from "../../utils/api";
+import { getInstagramPosts, getImageUrl } from "../../utils/api";
 
 function FadeInSection({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -36,13 +36,6 @@ const Community = () => {
     });
   }, []);
 
-  const getImageUrl = (image) => {
-    if (!image?.url) return null;
-    const API_URL =
-      import.meta.env.VITE_STRAPI_URL || "http://localhost:1339/api";
-    const BASE_URL = API_URL.replace("/api", "");
-    return image.url.startsWith("http") ? image.url : `${BASE_URL}${image.url}`;
-  };
   return (
     <>
       {/* Instagram Feed */}

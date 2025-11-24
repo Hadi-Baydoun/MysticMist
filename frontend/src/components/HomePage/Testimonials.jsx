@@ -1,5 +1,5 @@
 import React from "react";
-import { getTestimonials } from "../../utils/api";
+import { getTestimonials, getImageUrl } from "../../utils/api";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Star } from "lucide-react";
@@ -75,17 +75,9 @@ const Testimonials = () => {
           let imageUrl = null;
           if (testimonial.avatar) {
             if (testimonial.avatar.url) {
-              const url = testimonial.avatar.url;
-              imageUrl = url.startsWith("http")
-                ? url
-                : `http://localhost:1339${url}`;
-            } else if (testimonial.avatar.data) {
-              const url = testimonial.avatar.data.attributes?.url;
-              if (url) {
-                imageUrl = url.startsWith("http")
-                  ? url
-                  : `http://localhost:1339${url}`;
-              }
+              imageUrl = getImageUrl(testimonial.avatar.url);
+            } else if (testimonial.avatar.data?.attributes?.url) {
+              imageUrl = getImageUrl(testimonial.avatar.data.attributes.url);
             }
           }
 

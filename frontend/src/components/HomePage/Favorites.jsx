@@ -3,7 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRight, Sparkles, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef, useState, useEffect } from "react";
-import { getProducts } from "../../utils/api";
+import { getProducts, getImageUrl } from "../../utils/api";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -58,11 +58,7 @@ const Favorites = () => {
 
               specialTags: specialTagsArray,
 
-              image: product.Images?.[0]
-                ? product.Images[0].url?.startsWith("http")
-                  ? product.Images[0].url
-                  : `http://localhost:1339${product.Images[0].url}`
-                : null,
+              image: product.Images?.[0] ? getImageUrl(product.Images[0].url) : null,
             };
           })
           // Filter to only include products with special_tag

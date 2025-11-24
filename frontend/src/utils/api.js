@@ -1,4 +1,38 @@
 const API_URL = import.meta.env.VITE_STRAPI_URL || "http://localhost:1339/api";
+const STRAPI_BASE_URL =
+  import.meta.env.VITE_STRAPI_BASE_URL ||
+  import.meta.env.VITE_STRAPI_URL?.replace("/api", "") ||
+  "http://localhost:1339";
+
+// Helper function to get full image URL
+// Handles both string URLs and Strapi image objects
+export const getImageUrl = (imageOrUrl) => {
+  if (!imageOrUrl) return null;
+
+  // If it's a string URL
+  if (typeof imageOrUrl === "string") {
+    if (imageOrUrl.startsWith("http")) return imageOrUrl;
+    // Remove leading slash if present to avoid double slashes
+    const cleanUrl = imageOrUrl.startsWith("/") ? imageOrUrl : `/${imageOrUrl}`;
+    return `${STRAPI_BASE_URL}${cleanUrl}`;
+  }
+
+  // If it's a Strapi image object with data structure
+  if (imageOrUrl?.data?.attributes?.url) {
+    const url = imageOrUrl.data.attributes.url;
+    if (url.startsWith("http")) return url;
+    return `${STRAPI_BASE_URL}${url.startsWith("/") ? url : `/${url}`}`;
+  }
+
+  // If it's a Strapi image object with direct url property
+  if (imageOrUrl?.url) {
+    const url = imageOrUrl.url;
+    if (url.startsWith("http")) return url;
+    return `${STRAPI_BASE_URL}${url.startsWith("/") ? url : `/${url}`}`;
+  }
+
+  return null;
+};
 
 export const getCategories = async () => {
   const res = await fetch(`${API_URL}/categories?populate=*`);
@@ -141,13 +175,6 @@ export const getProductById = async (id) => {
   }
 
   throw new Error("Failed to load product");
-};
-
-export const getImageUrl = (image) => {
-  if (!image?.data) return null;
-  const url = image.data.attributes.url;
-  if (!url) return null;
-  return url.startsWith("http") ? url : `${API_URL.replace("/api", "")}${url}`;
 };
 
 // Cart API Functions

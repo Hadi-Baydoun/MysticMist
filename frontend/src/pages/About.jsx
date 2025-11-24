@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Heart, Star, ShieldCheck, Users } from "lucide-react";
+import { BackToTop } from "../components/BackToTop";
 
 const About = () => {
   const fadeIn = {
@@ -239,6 +240,7 @@ const About = () => {
           </div>
         </div>
       </section>
+      <BackToTop />
     </div>
   );
 };

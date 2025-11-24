@@ -11,8 +11,9 @@ import {
   Search,
   Check,
 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { getProducts, getCategories } from "../utils/api";
+import { Link, useSearchParams } from "react-router-dom";
+import { getProducts, getCategories, getImageUrl } from "../utils/api";
+import { BackToTop } from "../components/BackToTop";
 
 function FadeInSection({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -31,14 +32,18 @@ function FadeInSection({ children, delay = 0 }) {
 }
 
 const Shop = () => {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
 
+  // Get category from URL query params
+  const categoryFromUrl = searchParams.get("category") || "all";
+
   // Applied Filters State (Actually used for fetching)
   const [filters, setFilters] = useState({
-    category: "all",
+    category: categoryFromUrl,
     priceRange: { min: "", max: "" },
     sortBy: "createdAt:desc",
     searchQuery: "",
@@ -48,7 +53,7 @@ const Shop = () => {
 
   // Draft Filter States (Used in UI before applying)
   const [draftFilters, setDraftFilters] = useState({
-    category: "all",
+    category: categoryFromUrl,
     priceRange: { min: "", max: "" },
     sortBy: "createdAt:desc",
     searchQuery: "",
@@ -59,6 +64,20 @@ const Shop = () => {
     pageCount: 1,
     total: 0,
   });
+
+  // Initialize filters from URL params when component mounts or URL changes
+  useEffect(() => {
+    const categoryParam = searchParams.get("category") || "all";
+    setFilters((prev) => ({
+      ...prev,
+      category: categoryParam,
+      page: 1, // Reset to page 1 when category changes
+    }));
+    setDraftFilters((prev) => ({
+      ...prev,
+      category: categoryParam,
+    }));
+  }, [searchParams]);
 
   // Fetch Categories & Price Limits
   useEffect(() => {
@@ -114,18 +133,11 @@ const Shop = () => {
             price: parseFloat(attr.Price || 0),
             salePrice: parseFloat(attr.Price_After_Sale || 0),
             specialTags: specialTagsArray,
-            image:
+            image: getImageUrl(
               attr.Images?.data?.[0]?.attributes?.url ||
-              (attr.Images?.[0]?.url
-                ? attr.Images[0].url.startsWith("http")
-                  ? attr.Images[0].url
-                  : `http://localhost:1339${attr.Images[0].url}`
-                : null) ||
-              (attr.Images?.data?.[0]?.attributes?.url
-                ? attr.Images.data[0].attributes.url.startsWith("http")
-                  ? attr.Images.data[0].attributes.url
-                  : `http://localhost:1339${attr.Images.data[0].attributes.url}`
-                : null),
+                attr.Images?.[0]?.url ||
+                attr.Images?.data?.[0]?.attributes?.url
+            ),
           };
         });
 
@@ -503,6 +515,7 @@ const Shop = () => {
           </div>
         </div>
       </div>
+      <BackToTop />
     </div>
   );
 };

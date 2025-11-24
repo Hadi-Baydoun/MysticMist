@@ -15,7 +15,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import { getProductById } from "../utils/api";
+import { getProductById, getImageUrl } from "../utils/api";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { toast } from "sonner";
@@ -55,16 +55,8 @@ const ProductDetails = () => {
             attr.Category?.data?.attributes?.name ||
             attr.Category?.name,
           images:
-            attr.Images?.data?.map((img) =>
-              img.attributes.url.startsWith("http")
-                ? img.attributes.url
-                : `http://localhost:1339${img.attributes.url}`
-            ) ||
-            attr.Images?.map((img) =>
-              img.url.startsWith("http")
-                ? img.url
-                : `http://localhost:1339${img.url}`
-            ) ||
+            attr.Images?.data?.map((img) => getImageUrl(img.attributes.url)) ||
+            attr.Images?.map((img) => getImageUrl(img.url)) ||
             [],
           stock: attr.Stock || attr.stock || null,
           sku: `MM-${data.id.toString().padStart(4, "0")}`,
