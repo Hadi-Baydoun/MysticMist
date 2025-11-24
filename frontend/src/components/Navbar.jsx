@@ -20,6 +20,11 @@ export function Navbar() {
     { path: "/contact", label: "Contact" },
   ];
 
+  // Scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -44,6 +49,7 @@ export function Navbar() {
           {/* Logo with Animation - Fixed width to prevent nav shift */}
           <Link
             to="/"
+            onClick={scrollToTop}
             className="flex items-center group relative w-48 md:w-56"
           >
             <AnimatePresence mode="wait">
@@ -87,7 +93,7 @@ export function Navbar() {
           {/* Desktop Navigation - Centered */}
           <nav className="hidden lg:flex items-center space-x-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link, index) => (
-              <Link key={link.path} to={link.path} className="relative group">
+              <Link key={link.path} to={link.path} onClick={scrollToTop} className="relative group">
                 <motion.span
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -123,7 +129,7 @@ export function Navbar() {
           {/* Right Side Icons */}
           <div className="flex items-center space-x-4">
             {/* Wishlist */}
-            <Link to="/wishlist">
+            <Link to="/wishlist" onClick={scrollToTop}>
               <motion.button
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 0.95 }}
@@ -144,7 +150,7 @@ export function Navbar() {
             </Link>
 
             {/* Cart */}
-            <Link to="/cart">
+            <Link to="/cart" onClick={scrollToTop}>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
@@ -201,7 +207,10 @@ export function Navbar() {
                 >
                   <Link
                     to={link.path}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      scrollToTop();
+                    }}
                     style={{ fontFamily: "var(--font-heading)" }}
                     className={`block py-3 px-6 rounded-xl text-lg transition-all font-body ${
                       location.pathname === link.path
@@ -216,7 +225,10 @@ export function Navbar() {
 
               {/* Mobile Actions */}
               <div className="pt-4 border-t border-purple-100 space-y-2">
-                <Link to="/wishlist" onClick={() => setMobileMenuOpen(false)}>
+                <Link to="/wishlist" onClick={() => {
+                  setMobileMenuOpen(false);
+                  scrollToTop();
+                }}>
                   <motion.button
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}

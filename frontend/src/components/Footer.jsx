@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Instagram, Mail, Phone, MapPin, Sparkles } from "lucide-react";
-// eslint-disable-next-line no-unused-vars
-import { motion } from "framer-motion";
 import logoImage from "../assets/logo.png";
 import { getCategories } from "../utils/api";
 
@@ -20,6 +18,11 @@ const WhatsAppIcon = ({ className }) => (
 
 function Footer() {
   const [collections, setCollections] = useState([]);
+
+  // Scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Fetch categories from Strapi
   useEffect(() => {
@@ -48,42 +51,21 @@ function Footer() {
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#E5C6ED] to-transparent" />
 
-      <motion.div
-        className="absolute top-0 right-4 sm:right-10 lg:right-20 w-32 h-32 sm:w-48 sm:h-48 lg:w-64 lg:h-64 bg-gradient-to-br from-[#E5C6ED]/20 to-[#a156b4]/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 8, repeat: Infinity }}
-      />
+      <div className="absolute top-0 right-4 sm:right-10 lg:right-20 w-32 h-32 sm:w-48 sm:h-48 lg:w-64 lg:h-64 bg-gradient-to-br from-[#E5C6ED]/20 to-[#a156b4]/10 rounded-full blur-3xl" />
 
-      <motion.div
-        className="absolute bottom-0 left-4 sm:left-10 lg:left-20 w-32 h-32 sm:w-48 sm:h-48 lg:w-64 lg:h-64 bg-gradient-to-br from-[#a156b4]/20 to-[#E5C6ED]/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1.2, 1, 1.2],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 8, repeat: Infinity, delay: 1 }}
-      />
+      <div className="absolute bottom-0 left-4 sm:left-10 lg:left-20 w-32 h-32 sm:w-48 sm:h-48 lg:w-64 lg:h-64 bg-gradient-to-br from-[#a156b4]/20 to-[#E5C6ED]/10 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 relative z-10">
         {/* Main Content */}
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-10 lg:gap-12 mb-8 sm:mb-12 lg:mb-16">
           {/* Brand Section */}
           <div className="col-span-2 sm:col-span-2 lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <Link to="/" className="inline-block mb-4 sm:mb-6 group">
-                <motion.img
+            <div>
+              <Link to="/" onClick={scrollToTop} className="inline-block mb-4 sm:mb-6 group">
+                <img
                   src={logoImage}
                   alt="MysticMist"
                   className="h-16 sm:h-20 w-auto object-contain"
-                  whileHover={{ scale: 1.05, rotate: -2 }}
-                  transition={{ duration: 0.3 }}
                 />
               </Link>
 
@@ -94,17 +76,12 @@ function Footer() {
                 Discover luxurious fragrances that define elegance and
                 sophistication.
               </p>
-            </motion.div>
+            </div>
           </div>
 
           {/* Quick Links */}
           <div className="col-span-1 sm:col-span-1 lg:col-span-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
+            <div>
               <h4
                 style={{ fontFamily: "var(--font-heading)" }}
                 className="text-base sm:text-lg text-purple-900 mb-4 sm:mb-6"
@@ -121,6 +98,7 @@ function Footer() {
                   <li key={link.to}>
                     <Link
                       to={link.to}
+                      onClick={scrollToTop}
                       className="text-gray-600 hover:text-purple-700 transition-colors text-base font-body group flex items-center"
                     >
                       <span className="w-0 h-px bg-purple-400 group-hover:w-4 transition-all mr-0 group-hover:mr-2" />
@@ -129,17 +107,12 @@ function Footer() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           </div>
 
           {/* Collections */}
           <div className="col-span-1 sm:col-span-1 lg:col-span-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
+            <div>
               <h4
                 style={{ fontFamily: "var(--font-heading)" }}
                 className="text-base sm:text-lg text-purple-900 mb-4 sm:mb-6"
@@ -152,6 +125,7 @@ function Footer() {
                     <li key={collection.id}>
                       <Link
                         to={`/shop?category=${collection.id}`}
+                        onClick={scrollToTop}
                         className="group flex items-center cursor-pointer hover:text-purple-700 transition-colors"
                       >
                         <span className="w-0 h-px bg-purple-400 group-hover:w-4 transition-all mr-0 group-hover:mr-2" />
@@ -171,17 +145,12 @@ function Footer() {
                   </>
                 )}
               </ul>
-            </motion.div>
+            </div>
           </div>
 
           {/* Contact Info */}
           <div className="col-span-2 sm:col-span-2 lg:col-span-3 mt-6 sm:mt-0">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
+            <div>
               <h4
                 style={{ fontFamily: "var(--font-heading)" }}
                 className="text-base sm:text-lg text-purple-900 mb-4 sm:mb-6"
@@ -222,20 +191,18 @@ function Footer() {
                     label: "WhatsApp",
                   },
                 ].map((social) => (
-                  <motion.a
+                  <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
                     className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#E5C6ED]/30 to-[#a156b4]/20 backdrop-blur-sm flex items-center justify-center text-purple-700 hover:from-[#E5C6ED] hover:to-[#a156b4] hover:text-white transition-all shadow-md hover:shadow-lg"
                   >
                     <social.icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </motion.a>
+                  </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -243,13 +210,7 @@ function Footer() {
         <div className="h-px bg-gradient-to-r from-transparent via-purple-300 to-transparent mb-6 sm:mb-8" />
 
         {/* Bottom Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 gap-4"
-        >
+        <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 gap-4">
           <div className="flex items-center space-x-2 text-center sm:text-left">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#a156b4] flex-shrink-0" />
 
@@ -274,7 +235,7 @@ function Footer() {
               </span>
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

@@ -66,7 +66,7 @@ const ProductDetails = () => {
                 : `http://localhost:1339${img.url}`
             ) ||
             [],
-          stock: attr.Stock || attr.stock || 10, // Default stock if not provided
+          stock: attr.Stock || attr.stock || null,
           sku: `MM-${data.id.toString().padStart(4, "0")}`,
           tags:
             attr.tags?.data?.map((t) => t.attributes.Name) ||
@@ -99,7 +99,7 @@ const ProductDetails = () => {
             style={{ fontFamily: "var(--font-heading)" }}
             className="text-[#a156b4] text-xl"
           >
-            Summoning details...
+            Fetching product details...
           </h2>
         </div>
       </div>
@@ -236,14 +236,6 @@ const ProductDetails = () => {
               >
                 {product.name}
               </h1>
-              <div className="flex items-center space-x-4 mb-4">
-                <div className="flex text-yellow-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
-                  ))}
-                </div>
-                <span className="text-gray-400 text-sm">(12 Reviews)</span>
-              </div>
             </div>
 
             {/* Price */}
@@ -261,37 +253,31 @@ const ProductDetails = () => {
               )}
             </div>
 
-            <p className="text-gray-600 leading-relaxed mb-8">
-              {product.description.length > 200
-                ? `${product.description.substring(0, 200)}...`
-                : product.description}
-            </p>
-
             {/* Actions */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-8 border-b border-[#E5C6ED]/30 pb-8">
-              <div className="flex items-center border border-[#E5C6ED] rounded-full p-1">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 border-b border-[#E5C6ED]/30 pb-8">
+              <div className="flex items-center justify-center sm:justify-start border border-[#E5C6ED] rounded-full p-1 w-full sm:w-auto">
                 <button
                   onClick={() => handleQuantityChange(-1)}
-                  className="p-3 hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4]"
+                  className="p-3 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4] disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={quantity <= 1}
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus className="w-5 h-5 sm:w-4 sm:h-4" />
                 </button>
-                <span className="w-12 text-center font-medium text-[#a156b4]">
+                <span className="w-16 sm:w-12 text-center font-medium text-[#a156b4] text-lg sm:text-base">
                   {quantity}
                 </span>
                 <button
                   onClick={() => handleQuantityChange(1)}
-                  className="p-3 hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4]"
+                  className="p-3 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4] disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={quantity >= product.stock}
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-5 h-5 sm:w-4 sm:h-4" />
                 </button>
               </div>
 
               <button
                 onClick={handleCartToggle}
-                className={`flex-1 flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium transition-all shadow-lg active:scale-95 ${
+                className={`flex-1 flex items-center justify-center gap-2 px-6 sm:px-8 py-4 sm:py-4 min-h-[48px] rounded-full font-medium transition-all shadow-lg active:scale-95 text-base sm:text-base ${
                   isInCart
                     ? "bg-red-500 text-white hover:bg-red-600 shadow-red-500/20"
                     : "bg-[#a156b4] text-white hover:bg-[#8e4a9f] shadow-[#a156b4]/20"
@@ -299,12 +285,13 @@ const ProductDetails = () => {
               >
                 {isInCart ? (
                   <>
-                    <Trash2 className="w-5 h-5" />
-                    <span>Remove from Cart</span>
+                    <Trash2 className="w-5 h-5 sm:w-5 sm:h-5 flex-shrink-0" />
+                    <span className="hidden sm:inline">Remove from Cart</span>
+                    <span className="sm:hidden">Remove</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingCart className="w-5 h-5" />
+                    <ShoppingCart className="w-5 h-5 sm:w-5 sm:h-5 flex-shrink-0" />
                     <span>Add to Cart</span>
                   </>
                 )}
@@ -312,14 +299,16 @@ const ProductDetails = () => {
 
               <button
                 onClick={handleWishlistToggle}
-                className={`p-4 border border-[#E5C6ED] rounded-full transition-colors ${
+                className={`p-4 sm:p-4 min-w-[48px] min-h-[48px] flex items-center justify-center border border-[#E5C6ED] rounded-full transition-colors flex-shrink-0 ${
                   isWishlisted
                     ? "bg-[#a156b4] text-white border-[#a156b4]"
                     : "text-[#a156b4] hover:bg-[#E5C6ED]/10"
                 }`}
               >
                 <Heart
-                  className={`w-5 h-5 ${isWishlisted ? "fill-current" : ""}`}
+                  className={`w-5 h-5 sm:w-5 sm:h-5 ${
+                    isWishlisted ? "fill-current" : ""
+                  }`}
                 />
               </button>
             </div>
@@ -336,7 +325,7 @@ const ProductDetails = () => {
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Clock className="w-5 h-5 text-[#a156b4]" />
-                <span>Dispatch within 24h</span>
+                <span>Fast Response Time</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Sparkles className="w-5 h-5 text-[#a156b4]" />
@@ -347,13 +336,13 @@ const ProductDetails = () => {
         </div>
 
         {/* Tabs */}
-        <div className="bg-white rounded-3xl p-8 shadow-sm border border-[#E5C6ED]/30">
-          <div className="flex flex-wrap gap-8 border-b border-[#E5C6ED]/30 pb-4 mb-8">
-            {["description", "ingredients", "shipping"].map((tab) => (
+        <div className="bg-white rounded-3xl p-4 sm:p-8 shadow-sm border border-[#E5C6ED]/30">
+          <div className="flex flex-wrap gap-4 sm:gap-8 border-b border-[#E5C6ED]/30 pb-4 mb-6 sm:mb-8">
+            {["description", "shipping"].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`relative pb-4 text-lg font-medium transition-colors ${
+                className={`relative pb-4 px-2 sm:px-0 text-base sm:text-lg font-medium transition-colors min-h-[44px] flex items-center ${
                   activeTab === tab
                     ? "text-[#a156b4]"
                     : "text-gray-400 hover:text-[#a156b4]/70"
@@ -395,24 +384,7 @@ const ProductDetails = () => {
                   )}
                 </motion.div>
               )}
-              {activeTab === "ingredients" && (
-                <motion.div
-                  key="ingredients"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="text-gray-600"
-                >
-                  <p>
-                    Alcohol Denat., Aqua/Water/Eau, Parfum/Fragrance, Propylene
-                    Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Limonene,
-                    Linalool.
-                  </p>
-                  <p className="mt-4 text-sm italic text-gray-400">
-                    * Ingredients may vary by batch.
-                  </p>
-                </motion.div>
-              )}
+
               {activeTab === "shipping" && (
                 <motion.div
                   key="shipping"

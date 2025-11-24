@@ -27,8 +27,8 @@ export const getProducts = async ({
   page = 1,
   limit = 25,
   sort = "createdAt:desc",
-  minPrice,
-  maxPrice,
+  search,
+  onSale,
 } = {}) => {
   const params = new URLSearchParams();
 
@@ -51,11 +51,15 @@ export const getProducts = async ({
     params.append("filters[tags][slug][$eq]", tags);
   }
 
-  if (minPrice !== undefined) {
-    params.append("filters[Price][$gte]", minPrice);
+  if (search) {
+    params.append("filters[$or][0][Title][$containsi]", search);
+    params.append("filters[$or][1][Description][$containsi]", search);
+    params.append("filters[$or][2][category][name][$containsi]", search);
+    params.append("filters[$or][3][tags][Name][$containsi]", search);
   }
-  if (maxPrice !== undefined) {
-    params.append("filters[Price][$lte]", maxPrice);
+
+  if (onSale) {
+    params.append("filters[Price_After_Sale][$gt]", "0");
   }
 
   const res = await fetch(`${API_URL}/products?${params.toString()}`);
