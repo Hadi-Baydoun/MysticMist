@@ -9,7 +9,7 @@ const Cart = () => {
     useCart();
 
   const handleWhatsAppOrder = () => {
-    const phoneNumber = "+96181284256";
+    const phoneNumber = "+96176936883";
 
     let message = "Hello! I would like to place an order:\n\n";
     cart.forEach((item) => {
