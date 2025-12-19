@@ -3,16 +3,27 @@ import { ShoppingBag, Menu, X, Heart, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoImage from "../assets/logo.png";
+import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
+
 export function Navbar() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { cartCount } = useCart();
+  const { wishlist } = useWishlist();
+  const wishlistCount = wishlist.length;
   const navLinks = [
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
     { path: "/shop", label: "Shop" },
-    { path: "/contact", label: "Contact" },
+    // { path: "/contact", label: "Contact" },
   ];
+
+  // Scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,6 +49,7 @@ export function Navbar() {
           {/* Logo with Animation - Fixed width to prevent nav shift */}
           <Link
             to="/"
+            onClick={scrollToTop}
             className="flex items-center group relative w-48 md:w-56"
           >
             <AnimatePresence mode="wait">
@@ -81,7 +93,12 @@ export function Navbar() {
           {/* Desktop Navigation - Centered */}
           <nav className="hidden lg:flex items-center space-x-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link, index) => (
-              <Link key={link.path} to={link.path} className="relative group">
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={scrollToTop}
+                className="relative group"
+              >
                 <motion.span
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -117,41 +134,47 @@ export function Navbar() {
           {/* Right Side Icons */}
           <div className="flex items-center space-x-4">
             {/* Wishlist */}
-            <motion.button
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              whileTap={{ scale: 0.95 }}
-              className="hidden md:block relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
-            >
-              <Heart className="w-6 h-6" />
-              <motion.span
-                className="absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 15 }}
+            <Link to="/wishlist" onClick={scrollToTop}>
+              <motion.button
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
+                className="hidden md:block relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
               >
-                0
-              </motion.span>
-              <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
-            </motion.button>
+                <Heart className="w-6 h-6" />
+                <motion.span
+                  className="absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  key={wishlistCount}
+                  transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                >
+                  {wishlistCount}
+                </motion.span>
+                <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
+              </motion.button>
+            </Link>
 
             {/* Cart */}
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
-            >
-              <ShoppingBag className="w-6 h-6" />
-              <motion.span
-                className="absolute -top-1 -right-1 bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
+            <Link to="/cart" onClick={scrollToTop}>
+              <motion.button
                 whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative p-2 text-purple-700 hover:text-purple-900 transition-colors group"
               >
-                0
-              </motion.span>
-              <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
-            </motion.button>
+                <ShoppingBag className="w-6 h-6" />
+                <motion.span
+                  className="absolute -top-1 -right-1 bg-gradient-to-r from-[#E5C6ED] to-[#a156b4] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  key={cartCount}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                >
+                  {cartCount}
+                </motion.span>
+                <span className="absolute inset-0 bg-purple-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur" />
+              </motion.button>
+            </Link>
 
             {/* Mobile Menu Button */}
             <motion.button
@@ -189,7 +212,10 @@ export function Navbar() {
                 >
                   <Link
                     to={link.path}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      scrollToTop();
+                    }}
                     style={{ fontFamily: "var(--font-heading)" }}
                     className={`block py-3 px-6 rounded-xl text-lg transition-all font-body ${
                       location.pathname === link.path
@@ -204,18 +230,26 @@ export function Navbar() {
 
               {/* Mobile Actions */}
               <div className="pt-4 border-t border-purple-100 space-y-2">
-                <motion.button
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 }}
-                  style={{ fontFamily: "var(--font-heading)" }}
-                  className="w-full flex items-center space-x-3 py-3 px-6 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors font-body"
+                <Link
+                  to="/wishlist"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    scrollToTop();
+                  }}
                 >
-                  <Heart className="w-5 h-5" />
-                  <span style={{ fontFamily: "var(--font-heading)" }}>
-                    Wishlist (0)
-                  </span>
-                </motion.button>
+                  <motion.button
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 }}
+                    style={{ fontFamily: "var(--font-heading)" }}
+                    className="w-full flex items-center space-x-3 py-3 px-6 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors font-body"
+                  >
+                    <Heart className="w-5 h-5" />
+                    <span style={{ fontFamily: "var(--font-heading)" }}>
+                      Wishlist ({wishlistCount})
+                    </span>
+                  </motion.button>
+                </Link>
               </div>
             </nav>
           </motion.div>
