@@ -108,12 +108,12 @@ const About = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4 mt-8">
                   <img
-                    src="https://images.unsplash.com/photo-1616080460795-8e07b82b741c?q=80&w=800&auto=format&fit=crop"
+                    src="https://images.unsplash.com/photo-1458538977777-0549b2370168?q=80&w=2074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                     alt="Perfume Bottle"
                     className="rounded-2xl shadow-lg w-full h-64 object-cover"
                   />
                   <img
-                    src="https://images.unsplash.com/photo-1595425970339-8d0526a18f87?q=80&w=800&auto=format&fit=crop"
+                    src="https://images.unsplash.com/photo-1585337913966-114ba3cf1f80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MTB8fHxlbnwwfHx8fHw%3D"
                     alt="Flowers"
                     className="rounded-2xl shadow-lg w-full h-48 object-cover"
                   />
