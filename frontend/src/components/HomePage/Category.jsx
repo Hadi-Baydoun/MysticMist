@@ -28,8 +28,6 @@ const Category = () => {
 
         // Map categories to collections format
         const mappedCollections = categories.slice(0, 3).map((category) => {
-          const products = category.products || [];
-
           // Handle image URL - check if it has url directly or needs wrapping
           let imageUrl = null;
           if (category.Image) {
@@ -47,13 +45,12 @@ const Category = () => {
 
           return {
             id: category.id,
-            name: category.name || "",
-            description: category.description || "",
+            name: category.name || category.attributes?.name || "",
+            description: category.description || category.attributes?.description || "",
             image: imageUrl,
             slug: category.attributes?.slug || category.slug || "",
-            count: `${products.length} Product${
-              products.length !== 1 ? "s" : ""
-            }`,
+            // We no longer populate products here (performance), so don't depend on it.
+            count: "",
           };
         });
 
