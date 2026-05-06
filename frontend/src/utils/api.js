@@ -4,6 +4,15 @@ const STRAPI_BASE_URL =
   import.meta.env.VITE_STRAPI_URL?.replace("/api", "") ||
   "http://localhost:1339";
 
+const buildQuery = (entries) => {
+  const params = new URLSearchParams();
+  for (const [k, v] of entries) {
+    if (v === undefined || v === null || v === "") continue;
+    params.append(k, String(v));
+  }
+  return params.toString();
+};
+
 // Helper function to get full image URL
 // Handles both string URLs and Strapi image objects
 export const getImageUrl = (imageOrUrl) => {
@@ -35,21 +44,41 @@ export const getImageUrl = (imageOrUrl) => {
 };
 
 export const getCategories = async () => {
-  const res = await fetch(`${API_URL}/categories?populate=*`);
+  // Avoid populate=* (slow). Only request fields we actually render + image URL.
+  const qs = buildQuery([
+    ["fields[0]", "name"],
+    ["fields[1]", "slug"],
+    ["fields[2]", "description"],
+    ["populate[Image][fields][0]", "url"],
+  ]);
+  const res = await fetch(`${API_URL}/categories?${qs}`);
   if (!res.ok) throw new Error("Failed to load categories");
   const data = await res.json();
   return data.data;
 };
 
 export const getTestimonials = async () => {
-  const res = await fetch(`${API_URL}/testimonials?populate=*`);
+  const qs = buildQuery([
+    ["fields[0]", "name"],
+    ["fields[1]", "location"],
+    ["fields[2]", "rating"],
+    ["fields[3]", "text"],
+    ["populate[avatar][fields][0]", "url"],
+  ]);
+  const res = await fetch(`${API_URL}/testimonials?${qs}`);
   if (!res.ok) throw new Error("Failed to load testimonials");
   const data = await res.json();
   return data.data;
 };
 
 export const getInstagramPosts = async () => {
-  const res = await fetch(`${API_URL}/instagram-posts?populate=*`);
+  const qs = buildQuery([
+    ["fields[0]", "createdAt"],
+    ["fields[1]", "link"],
+    ["populate[image][fields][0]", "url"],
+    ["populate[image][fields][1]", "alternativeText"],
+  ]);
+  const res = await fetch(`${API_URL}/instagram-posts?${qs}`);
   if (!res.ok) throw new Error("Failed to load instagram posts");
   const data = await res.json();
   return data.data;
@@ -66,17 +95,22 @@ export const getProducts = async ({
 } = {}) => {
   const params = new URLSearchParams();
 
-  params.append("populate[category]", "true");
-  params.append("populate[tags]", "true");
-  params.append("populate[special_tag]", "true");
-  params.append("populate[Images]", "true");
+  // Keep payload minimal: only fields we render.
+  ["Title", "Description", "Price", "Price_After_Sale", "Stock", "createdAt"].forEach(
+    (field, idx) => params.append(`fields[${idx}]`, field)
+  );
+
+  // Populate only what's needed, and only required fields for each relation/media.
+  params.append("populate[category][fields][0]", "name");
+  params.append("populate[category][fields][1]", "slug");
+  params.append("populate[tags][fields][0]", "Name");
+  params.append("populate[special_tag][fields][0]", "Name");
+  params.append("populate[Images][fields][0]", "url");
 
   params.append("pagination[page]", page);
   params.append("pagination[pageSize]", limit);
 
-  if (sort) {
-    params.append("sort", sort);
-  }
+  if (sort) params.append("sort", sort);
 
   if (category && category !== "all") {
     params.append("filters[category][slug][$eq]", category);
@@ -92,9 +126,7 @@ export const getProducts = async ({
     params.append("filters[$or][3][tags][Name][$containsi]", search);
   }
 
-  if (onSale) {
-    params.append("filters[Price_After_Sale][$gt]", "0");
-  }
+  if (onSale) params.append("filters[Price_After_Sale][$gt]", "0");
 
   const res = await fetch(`${API_URL}/products?${params.toString()}`);
   if (!res.ok) {
