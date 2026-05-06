@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Homepage from "./pages/Homepage";
 import "./App.css";
 import { Navbar } from "./components/Navbar";
+import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Shop from "./pages/Shop";
 import Contact from "./pages/Contact";
@@ -16,6 +17,7 @@ function App() {
     <>
       <div>
         <Navbar />
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/about" element={<About />} />
