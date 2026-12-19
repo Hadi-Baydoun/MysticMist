@@ -13,7 +13,7 @@ const buildQuery = (entries) => {
   return params.toString();
 };
 
-// Helper function to get full image URL
+// Helper function to get full image URLs
 // Handles both string URLs and Strapi image objects
 export const getImageUrl = (imageOrUrl) => {
   if (!imageOrUrl) return null;
@@ -96,9 +96,14 @@ export const getProducts = async ({
   const params = new URLSearchParams();
 
   // Keep payload minimal: only fields we render.
-  ["Title", "Description", "Price", "Price_After_Sale", "Stock", "createdAt"].forEach(
-    (field, idx) => params.append(`fields[${idx}]`, field)
-  );
+  [
+    "Title",
+    "Description",
+    "Price",
+    "Price_After_Sale",
+    "Stock",
+    "createdAt",
+  ].forEach((field, idx) => params.append(`fields[${idx}]`, field));
 
   // Populate only what's needed, and only required fields for each relation/media.
   params.append("populate[category][fields][0]", "name");
@@ -173,7 +178,7 @@ export const getProductById = async (id) => {
 
   try {
     const fallbackRes = await fetch(
-      `${API_URL}/products?${docParams.toString()}`
+      `${API_URL}/products?${docParams.toString()}`,
     );
 
     if (fallbackRes.ok) {
