@@ -13,7 +13,7 @@ const buildQuery = (entries) => {
   return params.toString();
 };
 
-// Helper function to get full image URLs
+// Helper function to get full image URLss
 // Handles both string URLs and Strapi image objects
 export const getImageUrl = (imageOrUrl) => {
   if (!imageOrUrl) return null;
