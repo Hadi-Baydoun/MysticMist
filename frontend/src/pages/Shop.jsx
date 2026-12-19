@@ -14,6 +14,7 @@ import {
 import { Link, useSearchParams } from "react-router-dom";
 import { getProducts, getCategories, getImageUrl } from "../utils/api";
 import { BackToTop } from "../components/BackToTop";
+import { isSoldOutProduct } from "../utils/productHelpers";
 
 function FadeInSection({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -132,6 +133,7 @@ const Shop = () => {
               attr.category?.data?.attributes?.name || attr.category?.name,
             price: parseFloat(attr.Price || 0),
             salePrice: parseFloat(attr.Price_After_Sale || 0),
+            stock: attr.Stock ?? attr.stock ?? null,
             specialTags: specialTagsArray,
             image: getImageUrl(
               attr.Images?.data?.[0]?.attributes?.url ||
@@ -387,7 +389,8 @@ const Shop = () => {
                         <div className="relative aspect-[3/4] rounded-3xl overflow-hidden bg-gradient-to-br from-[#E5C6ED]/20 to-[#a156b4]/10 shadow-xl group-hover:shadow-[0_25px_50px_-12px_rgba(161,86,180,0.25)] border-2 border-white group-hover:border-[#E5C6ED] transition-all duration-500 mb-6">
                           {/* Sale Badge */}
                           {product.salePrice > 0 &&
-                            product.salePrice < product.price && (
+                            product.salePrice < product.price &&
+                            !isSoldOutProduct(product) && (
                               <div className="absolute top-0 right-0 z-30">
                                 <div className="relative">
                                   <div className="px-3 py-1.5 rounded-bl-3xl rounded-tr-3xl bg-gradient-to-r from-[#a156b4] to-[#8e4a9f] text-white text-xs backdrop-blur-sm shadow-lg flex items-center space-x-1.5">
@@ -406,12 +409,20 @@ const Shop = () => {
                               </div>
                             )}
 
+                          {isSoldOutProduct(product) && (
+                            <div className="absolute top-3 left-3 z-30 px-3 py-1.5 rounded-full bg-gray-900/80 text-white text-xs font-medium backdrop-blur-sm">
+                              Sold out
+                            </div>
+                          )}
+
                           {/* Image */}
                           <div className="w-full h-full">
                             <img
                               src={product.image || "/placeholder.jpg"}
                               alt={product.name}
-                              className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                              className={`w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ${
+                                isSoldOutProduct(product) ? "opacity-60" : ""
+                              }`}
                             />
                           </div>
 

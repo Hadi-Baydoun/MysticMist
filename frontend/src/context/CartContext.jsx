@@ -188,10 +188,14 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  const cartItemKey = (item) =>
+    `${item.id}::${item.scent || item.note || ""}`;
+
   const addToCart = (product, quantity = 1) => {
     const prevCart = [...cart];
+    const incomingKey = cartItemKey(product);
     const existingItemIndex = prevCart.findIndex(
-      (item) => item.id === product.id
+      (item) => cartItemKey(item) === incomingKey
     );
 
     let newCart;
@@ -204,16 +208,25 @@ export const CartProvider = ({ children }) => {
     syncCart(newCart);
   };
 
-  const removeFromCart = (productId) => {
-    const newCart = cart.filter((item) => item.id !== productId);
+  const removeFromCart = (productId, scent) => {
+    const newCart = cart.filter((item) => {
+      if (item.id !== productId) return true;
+      if (scent === undefined) return false;
+      return (item.scent || item.note || "") !== scent;
+    });
     syncCart(newCart);
   };
 
-  const updateQuantity = (productId, newQuantity) => {
+  const updateQuantity = (productId, newQuantity, scent) => {
     if (newQuantity < 1) return;
-    const newCart = cart.map((item) =>
-      item.id === productId ? { ...item, quantity: newQuantity } : item
-    );
+    const newCart = cart.map((item) => {
+      const sameProduct = item.id === productId;
+      const sameScent =
+        scent === undefined || (item.scent || item.note || "") === scent;
+      return sameProduct && sameScent
+        ? { ...item, quantity: newQuantity }
+        : item;
+    });
     syncCart(newCart);
   };
 

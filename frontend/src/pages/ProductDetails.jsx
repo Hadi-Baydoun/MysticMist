@@ -19,6 +19,17 @@ import { getProductById, getImageUrl } from "../utils/api";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { toast } from "sonner";
+import {
+  getMiniBoxScents,
+  isMiniBoxProduct,
+  isSoldOutProduct,
+} from "../utils/productHelpers";
+
+const MINIBOX_GALLERY = [
+  "/images/product_minibox_1_1200x1600.jpg",
+  "/images/product_minibox_2_1200x1600.jpg",
+  "/images/product_minibox_3_1200x1600.jpg",
+];
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -29,6 +40,7 @@ const ProductDetails = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
+  const [selectedScent, setSelectedScent] = useState("");
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -70,7 +82,18 @@ const ProductDetails = () => {
             null,
         };
 
+        if (isMiniBoxProduct(mappedProduct)) {
+          mappedProduct.images = [
+            ...MINIBOX_GALLERY,
+            ...mappedProduct.images.filter(
+              (img) => !MINIBOX_GALLERY.includes(img)
+            ),
+          ];
+        }
+
         setProduct(mappedProduct);
+        setSelectedScent("");
+        setSelectedImage(0);
       } catch (error) {
         console.error("Error loading product:", error);
       } finally {
@@ -117,24 +140,48 @@ const ProductDetails = () => {
     );
   }
 
+  const soldOut = isSoldOutProduct(product);
+  const needsScent = isMiniBoxProduct(product);
+
   const handleQuantityChange = (value) => {
     const newQty = quantity + value;
-    if (newQty >= 1 && newQty <= product.stock) {
+    const maxStock = product.stock ?? 99;
+    if (newQty >= 1 && newQty <= maxStock) {
       setQuantity(newQty);
     }
   };
 
-  // Check if product is in cart
+  // Check if product is in cart (match scent for Mini Box variants)
   const isInCart = product
-    ? cart.some((item) => item.id === product.id)
+    ? cart.some(
+        (item) =>
+          item.id === product.id &&
+          (!needsScent || item.scent === selectedScent)
+      )
     : false;
 
   const handleCartToggle = () => {
+    if (soldOut) {
+      toast.error("This item is sold out");
+      return;
+    }
+
+    if (needsScent && !selectedScent) {
+      toast.error("Please choose a mist scent");
+      return;
+    }
+
     if (isInCart) {
-      removeFromCart(product.id);
+      removeFromCart(product.id, selectedScent || undefined);
       toast.success("Item removed from cart");
     } else {
-      addToCart(product, quantity);
+      addToCart(
+        {
+          ...product,
+          scent: selectedScent || undefined,
+        },
+        quantity
+      );
       toast.success("Item added successfully");
     }
   };
@@ -183,9 +230,14 @@ const ProductDetails = () => {
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
-              {product.specialTag && (
+              {product.specialTag && !soldOut && (
                 <div className="absolute top-4 left-4 px-4 py-2 bg-[#a156b4] text-white text-sm rounded-full shadow-lg backdrop-blur-md bg-opacity-90">
                   {product.specialTag}
+                </div>
+              )}
+              {soldOut && (
+                <div className="absolute top-4 left-4 px-4 py-2 bg-gray-900/85 text-white text-sm rounded-full shadow-lg backdrop-blur-md">
+                  Sold out
                 </div>
               )}
             </motion.div>
@@ -245,13 +297,41 @@ const ProductDetails = () => {
               )}
             </div>
 
+            {needsScent && (
+              <div className="mb-6">
+                <label
+                  htmlFor="mini-box-scent"
+                  className="block text-sm font-medium text-[#a156b4] mb-2"
+                >
+                  Choose your mist scent
+                </label>
+                <select
+                  id="mini-box-scent"
+                  value={selectedScent}
+                  onChange={(e) => setSelectedScent(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-[#E5C6ED] bg-white text-gray-700 focus:outline-none focus:border-[#a156b4]"
+                >
+                  <option value="">Select a scent</option>
+                  {getMiniBoxScents().map((scent) => (
+                    <option key={scent} value={scent}>
+                      {scent}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-2 text-xs text-gray-500">
+                  Your Mini Box includes your choice of mist — pick the scent
+                  you want before adding to cart.
+                </p>
+              </div>
+            )}
+
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 border-b border-[#E5C6ED]/30 pb-8">
               <div className="flex items-center justify-center sm:justify-start border border-[#E5C6ED] rounded-full p-1 w-full sm:w-auto">
                 <button
                   onClick={() => handleQuantityChange(-1)}
                   className="p-3 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4] disabled:opacity-50 disabled:cursor-not-allowed"
-                  disabled={quantity <= 1}
+                  disabled={quantity <= 1 || soldOut}
                 >
                   <Minus className="w-5 h-5 sm:w-4 sm:h-4" />
                 </button>
@@ -261,7 +341,10 @@ const ProductDetails = () => {
                 <button
                   onClick={() => handleQuantityChange(1)}
                   className="p-3 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4] disabled:opacity-50 disabled:cursor-not-allowed"
-                  disabled={quantity >= product.stock}
+                  disabled={
+                    soldOut ||
+                    (product.stock != null && quantity >= product.stock)
+                  }
                 >
                   <Plus className="w-5 h-5 sm:w-4 sm:h-4" />
                 </button>
@@ -269,13 +352,18 @@ const ProductDetails = () => {
 
               <button
                 onClick={handleCartToggle}
-                className={`flex-1 flex items-center justify-center gap-2 px-6 sm:px-8 py-4 sm:py-4 min-h-[48px] rounded-full font-medium transition-all shadow-lg active:scale-95 text-base sm:text-base ${
-                  isInCart
-                    ? "bg-red-500 text-white hover:bg-red-600 shadow-red-500/20"
-                    : "bg-[#a156b4] text-white hover:bg-[#8e4a9f] shadow-[#a156b4]/20"
+                disabled={soldOut}
+                className={`flex-1 flex items-center justify-center gap-2 px-6 sm:px-8 py-4 sm:py-4 min-h-[48px] rounded-full font-medium transition-all shadow-lg active:scale-95 text-base sm:text-base disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 ${
+                  soldOut
+                    ? "bg-gray-400 text-white shadow-none"
+                    : isInCart
+                      ? "bg-red-500 text-white hover:bg-red-600 shadow-red-500/20"
+                      : "bg-[#a156b4] text-white hover:bg-[#8e4a9f] shadow-[#a156b4]/20"
                 }`}
               >
-                {isInCart ? (
+                {soldOut ? (
+                  <span>Sold out</span>
+                ) : isInCart ? (
                   <>
                     <Trash2 className="w-5 h-5 sm:w-5 sm:h-5 flex-shrink-0" />
                     <span className="hidden sm:inline">Remove from Cart</span>
@@ -309,7 +397,7 @@ const ProductDetails = () => {
             <div className="grid grid-cols-2 gap-4 mb-8">
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Truck className="w-5 h-5 text-[#a156b4]" />
-                <span>Free Shipping over $50</span>
+                <span>Delivery fee depends on your area</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <ShieldCheck className="w-5 h-5 text-[#a156b4]" />
@@ -317,7 +405,7 @@ const ProductDetails = () => {
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Clock className="w-5 h-5 text-[#a156b4]" />
-                <span>Fast Response Time</span>
+                <span>Cash on delivery or Whish</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Sparkles className="w-5 h-5 text-[#a156b4]" />
@@ -386,14 +474,15 @@ const ProductDetails = () => {
                   className="text-gray-600 space-y-4"
                 >
                   <p>
-                    <strong>Standard Shipping:</strong> 3-5 business days
+                    <strong>Delivery:</strong> Fee depends on your area. We’ll
+                    confirm the exact amount when you place your order.
                   </p>
                   <p>
-                    <strong>Express Shipping:</strong> 1-2 business days
+                    <strong>Payment:</strong> Cash on delivery or Whish.
                   </p>
                   <p>
-                    <strong>International Shipping:</strong> Available to select
-                    countries (7-14 business days)
+                    <strong>Timing:</strong> Delivery usually takes 1–3 business
+                    days within Lebanon, depending on your location.
                   </p>
                 </motion.div>
               )}

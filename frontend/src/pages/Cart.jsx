@@ -13,15 +13,19 @@ const Cart = () => {
 
     let message = "Hello! I would like to place an order:\n\n";
     cart.forEach((item) => {
-      message += `- ${item.name} (${item.category || "General"}) x${
-        item.quantity
-      }: $${(
+      const scentLabel = item.scent || item.note;
+      message += `- ${item.name}${
+        scentLabel ? ` (Scent: ${scentLabel})` : ""
+      } (${item.category || "General"}) x${item.quantity}: $${(
         (item.salePrice > 0 ? item.salePrice : item.price) * item.quantity
       ).toFixed(2)}\n`;
     });
 
-    message += `\nTotal: $${cartTotal.toFixed(2)}`;
-    message += "\n\nPlease let me know the payment details and shipping info.";
+    message += `\nSubtotal: $${cartTotal.toFixed(2)}`;
+    message +=
+      "\nDelivery fee: depends on my area (please confirm the amount)";
+    message += "\nPayment: Cash on delivery or Whish";
+    message += "\n\nPlease confirm delivery fee and payment details. Thank you!";
 
     const encodedMessage = encodeURIComponent(message);
     window.open(
@@ -69,7 +73,7 @@ const Cart = () => {
           <div className="lg:col-span-2 space-y-4">
             {cart.map((item) => (
               <motion.div
-                key={item.id}
+                key={`${item.id}-${item.scent || item.note || "default"}`}
                 layout
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -78,7 +82,7 @@ const Cart = () => {
               >
                 <div className="w-24 h-24 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
                   <img
-                    src={item.images[0] || "/placeholder.jpg"}
+                    src={item.images?.[0] || item.image || "/placeholder.jpg"}
                     alt={item.name}
                     className="w-full h-full object-cover"
                   />
@@ -88,6 +92,11 @@ const Cart = () => {
                   <h3 className="font-medium text-gray-800 mb-1">
                     {item.name}
                   </h3>
+                  {(item.scent || item.note) && (
+                    <p className="text-sm text-gray-500 mb-1">
+                      Scent: {item.scent || item.note}
+                    </p>
+                  )}
                   <p className="text-[#a156b4] font-medium">
                     ${item.salePrice > 0 ? item.salePrice : item.price}
                   </p>
@@ -96,7 +105,13 @@ const Cart = () => {
                 <div className="flex items-center gap-3">
                   <div className="flex items-center border border-[#E5C6ED] rounded-full p-1">
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                      onClick={() =>
+                        updateQuantity(
+                          item.id,
+                          item.quantity - 1,
+                          item.scent || item.note
+                        )
+                      }
                       className="p-1 hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4]"
                     >
                       <Minus className="w-4 h-4" />
@@ -105,7 +120,13 @@ const Cart = () => {
                       {item.quantity}
                     </span>
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                      onClick={() =>
+                        updateQuantity(
+                          item.id,
+                          item.quantity + 1,
+                          item.scent || item.note
+                        )
+                      }
                       className="p-1 hover:bg-[#E5C6ED]/20 rounded-full transition-colors text-[#a156b4]"
                     >
                       <Plus className="w-4 h-4" />
@@ -113,7 +134,9 @@ const Cart = () => {
                   </div>
 
                   <button
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() =>
+                      removeFromCart(item.id, item.scent || item.note)
+                    }
                     className="p-2 text-gray-400 hover:text-red-500 transition-colors"
                   >
                     <Trash2 className="w-5 h-5" />
@@ -138,17 +161,24 @@ const Cart = () => {
                   <span>Subtotal</span>
                   <span>${cartTotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
-                  <span>Shipping</span>
-                  <span className="text-sm text-gray-400">
-                    Check With The Team On Whatsapp
+                <div className="flex justify-between gap-4 text-gray-600">
+                  <span>Delivery</span>
+                  <span className="text-sm text-right text-gray-500">
+                    Fee depends on your area
                   </span>
+                </div>
+                <div className="rounded-2xl bg-[#F8F1FA] border border-[#E5C6ED]/40 px-4 py-3 text-sm text-gray-600">
+                  <p className="font-medium text-[#a156b4] mb-1">Payment</p>
+                  <p>Cash on delivery or Whish</p>
                 </div>
                 <div className="h-px bg-[#E5C6ED]/30" />
                 <div className="flex justify-between text-lg font-medium text-[#a156b4]">
                   <span>Total</span>
                   <span>${cartTotal.toFixed(2)}</span>
                 </div>
+                <p className="text-xs text-gray-400">
+                  Final total will include your area’s delivery fee.
+                </p>
               </div>
 
               <button

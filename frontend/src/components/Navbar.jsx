@@ -82,7 +82,7 @@ export function Navbar() {
                 >
                   <img
                     src={logoImage}
-                    alt="MysticMist"
+                    alt="Mystic Mist"
                     className="h-16 w-auto object-contain"
                   />
                 </motion.div>

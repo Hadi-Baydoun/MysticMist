@@ -5,8 +5,8 @@ import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 const heroSlides = [
   {
     id: 1,
-    image:
-      "https://images.unsplash.com/photo-1668191174012-7d5a78e454a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwd29tYW4lMjBwb3J0cmFpdHxlbnwxfHx8fDE3NjI2ODA4NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageDesktop: "/images/hero1_awaken_desktop_2400x1040.jpg",
+    imageMobile: "/images/hero1_awaken_mobile_1080x1440.jpg",
     title: "Awaken Your Senses",
     subtitle: "Discover the art of luxurious fragrance",
     cta: "Explore Collection",
@@ -14,8 +14,8 @@ const heroSlides = [
   },
   {
     id: 2,
-    image:
-      "https://images.unsplash.com/photo-1759793499819-bf60128a54b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGVsZWdhbnQlMjBwZXJmdW1lfGVufDF8fHx8MTc2Mjc3NDgyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+    imageDesktop: "/images/hero2_elegance_desktop_2400x1040.jpg",
+    imageMobile: "/images/hero2_elegance_mobile_1080x1440.jpg",
     title: "Elegance in Every Drop",
     subtitle: "Premium body mists crafted with passion",
     cta: "Shop Now",
@@ -23,8 +23,8 @@ const heroSlides = [
   },
   {
     id: 3,
-    image:
-      "https://images.unsplash.com/photo-1610630277373-8cb0eb815de0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBiZWF1dHklMjBsaWZlc3R5bGV8ZW58MXx8fHwxNzYyNzc0ODE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageDesktop: "/images/hero3_giftbox_desktop_2400x1040.jpg",
+    imageMobile: "/images/hero3_giftbox_mobile_1080x1440.jpg",
     title: "Your Signature Scent",
     subtitle: "Luxury fragrances that define you",
     cta: "Discover More",
@@ -73,11 +73,17 @@ export function Hero() {
               className="absolute inset-0"
             >
               <div className="relative w-full h-full">
-                <img
-                  src={slide.image}
-                  alt={slide.title}
-                  className="w-full h-full object-cover"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 768px)"
+                    srcSet={slide.imageMobile}
+                  />
+                  <img
+                    src={slide.imageDesktop}
+                    alt={slide.title}
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
                 {/* Enhanced Gradient Overlays */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
                 <div

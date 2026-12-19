@@ -69,7 +69,7 @@ function Footer() {
               >
                 <img
                   src={logoImage}
-                  alt="MysticMist"
+                  alt="Mystic Mist"
                   className="h-16 sm:h-20 w-auto object-contain"
                 />
               </Link>
@@ -182,8 +182,23 @@ function Footer() {
                 </li>
               </ul>
 
+              <div className="mt-4 sm:mt-5 rounded-2xl bg-white/70 border border-purple-200/60 px-4 py-3">
+                <p
+                  style={{ fontFamily: "var(--font-heading)" }}
+                  className="text-sm text-purple-900 mb-1"
+                >
+                  Payment
+                </p>
+                <p className="text-sm text-gray-600 font-body">
+                  Cash on delivery or Whish
+                </p>
+                <p className="text-xs text-gray-500 mt-2 font-body">
+                  Delivery fee depends on your area
+                </p>
+              </div>
+
               {/* Social Links */}
-              <div className="mt-4 sm:mt-6 flex space-x-3">
+              <div className="mt-4 sm:mt-6 flex items-center space-x-3">
                 {[
                   {
                     icon: Instagram,
@@ -201,6 +216,7 @@ function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={social.label}
                     className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#E5C6ED]/30 to-[#a156b4]/20 backdrop-blur-sm flex items-center justify-center text-purple-700 hover:from-[#E5C6ED] hover:to-[#a156b4] hover:text-white transition-all shadow-md hover:shadow-lg"
                   >
                     <social.icon className="w-4 h-4 sm:w-5 sm:h-5" />

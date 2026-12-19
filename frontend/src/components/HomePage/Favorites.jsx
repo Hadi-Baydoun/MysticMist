@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef, useState, useEffect } from "react";
 import { getProducts, getImageUrl } from "../../utils/api";
+import { isSoldOutProduct } from "../../utils/productHelpers";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -55,14 +56,18 @@ const Favorites = () => {
 
               price: parseFloat(product.Price || 0),
               salePrice: parseFloat(product.Price_After_Sale || 0),
+              stock: product.Stock ?? product.stock ?? null,
 
               specialTags: specialTagsArray,
 
               image: product.Images?.[0] ? getImageUrl(product.Images[0].url) : null,
             };
           })
-          // Filter to only include products with special_tag
-          .filter((product) => product.specialTags.length > 0);
+          // Filter to only include products with special_tag; hide sold-out items
+          .filter(
+            (product) =>
+              product.specialTags.length > 0 && !isSoldOutProduct(product)
+          );
 
         setFeaturedProducts(mappedProducts);
       } catch (error) {

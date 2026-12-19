@@ -75,13 +75,13 @@ const About = () => {
               style={{ fontFamily: "var(--font-heading)" }}
               className="text-5xl md:text-7xl text-[#a156b4] mb-8"
             >
-              The Essence of MysticMist
+              The Essence of Mystic Mist
             </h1>
 
             <p className="text-lg text-gray-600 leading-relaxed mb-10 font-light">
               Born from a passion for bringing the best fragrances to everyone,
               Mystic Mist is your trusted source for authentic Victoria’s Secret
-              lotions, mists, and sets. Shipped directly from the United States
+              lotions, mists, and sets. Shipped directly from the United States.
               We’re more than a beauty shop. We’re curators of confidence.
               Offering original products that help you feel fresh, stylish, and
               unique every day. Our journey started with one idea: everyone
@@ -108,25 +108,25 @@ const About = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4 mt-8">
                   <img
-                    src="https://images.unsplash.com/photo-1458538977777-0549b2370168?q=80&w=2074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                    alt="Perfume Bottle"
+                    src="/images/about1_collection_1200x1130.jpg"
+                    alt="Mystic Mist collection"
                     className="rounded-2xl shadow-lg w-full h-64 object-cover"
                   />
                   <img
-                    src="https://images.unsplash.com/photo-1585337913966-114ba3cf1f80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MTB8fHxlbnwwfHx8fHw%3D"
-                    alt="Flowers"
+                    src="/images/about2_giftbox_1200x850.jpg"
+                    alt="Gift box set"
                     className="rounded-2xl shadow-lg w-full h-48 object-cover"
                   />
                 </div>
                 <div className="space-y-4">
                   <img
-                    src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?q=80&w=800&auto=format&fit=crop"
-                    alt="Process"
+                    src="/images/about3_mist_lotion_1200x850.jpg"
+                    alt="Mist and lotion"
                     className="rounded-2xl shadow-lg w-full h-48 object-cover"
                   />
                   <img
-                    src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?q=80&w=800&auto=format&fit=crop"
-                    alt="Elegance"
+                    src="/images/about4_shimmer_1200x1130.jpg"
+                    alt="Shimmer mist"
                     className="rounded-2xl shadow-lg w-full h-64 object-cover"
                   />
                 </div>
