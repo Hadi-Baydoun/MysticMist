@@ -5,8 +5,7 @@ import { useCart } from "../context/CartContext";
 import { motion } from "framer-motion";
 
 const Cart = () => {
-  const { cart, removeFromCart, updateQuantity, cartTotal, clearCart } =
-    useCart();
+  const { cart, removeFromCart, updateQuantity, cartTotal } = useCart();
 
   const handleWhatsAppOrder = () => {
     const phoneNumber = "+96176936883";

@@ -20,16 +20,11 @@ import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { toast } from "sonner";
 import {
+  applyProductImageOverrides,
   getMiniBoxScents,
   isMiniBoxProduct,
   isSoldOutProduct,
 } from "../utils/productHelpers";
-
-const MINIBOX_GALLERY = [
-  "/images/product_minibox_1_1200x1600.jpg",
-  "/images/product_minibox_2_1200x1600.jpg",
-  "/images/product_minibox_3_1200x1600.jpg",
-];
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -82,14 +77,10 @@ const ProductDetails = () => {
             null,
         };
 
-        if (isMiniBoxProduct(mappedProduct)) {
-          mappedProduct.images = [
-            ...MINIBOX_GALLERY,
-            ...mappedProduct.images.filter(
-              (img) => !MINIBOX_GALLERY.includes(img)
-            ),
-          ];
-        }
+        mappedProduct.images = applyProductImageOverrides(
+          mappedProduct.name,
+          mappedProduct.images
+        );
 
         setProduct(mappedProduct);
         setSelectedScent("");

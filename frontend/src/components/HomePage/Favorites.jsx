@@ -4,7 +4,10 @@ import { ArrowRight, Sparkles, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef, useState, useEffect } from "react";
 import { getProducts, getImageUrl } from "../../utils/api";
-import { isSoldOutProduct } from "../../utils/productHelpers";
+import {
+  applyProductImageOverrides,
+  isSoldOutProduct,
+} from "../../utils/productHelpers";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -60,7 +63,16 @@ const Favorites = () => {
 
               specialTags: specialTagsArray,
 
-              image: product.Images?.[0] ? getImageUrl(product.Images[0].url) : null,
+              image: (() => {
+                const cmsImage = product.Images?.[0]
+                  ? getImageUrl(product.Images[0].url)
+                  : null;
+                const overridden = applyProductImageOverrides(
+                  product.Title || "",
+                  [cmsImage]
+                ).filter(Boolean);
+                return overridden[0] || cmsImage;
+              })(),
             };
           })
           // Filter to only include products with special_tag; hide sold-out items

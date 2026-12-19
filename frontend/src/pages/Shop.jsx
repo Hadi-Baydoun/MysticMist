@@ -14,7 +14,10 @@ import {
 import { Link, useSearchParams } from "react-router-dom";
 import { getProducts, getCategories, getImageUrl } from "../utils/api";
 import { BackToTop } from "../components/BackToTop";
-import { isSoldOutProduct } from "../utils/productHelpers";
+import {
+  applyProductImageOverrides,
+  isSoldOutProduct,
+} from "../utils/productHelpers";
 
 function FadeInSection({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -135,11 +138,17 @@ const Shop = () => {
             salePrice: parseFloat(attr.Price_After_Sale || 0),
             stock: attr.Stock ?? attr.stock ?? null,
             specialTags: specialTagsArray,
-            image: getImageUrl(
-              attr.Images?.data?.[0]?.attributes?.url ||
-                attr.Images?.[0]?.url ||
-                attr.Images?.data?.[0]?.attributes?.url
-            ),
+            image: (() => {
+              const cmsImage = getImageUrl(
+                attr.Images?.data?.[0]?.attributes?.url ||
+                  attr.Images?.[0]?.url ||
+                  attr.Images?.data?.[0]?.attributes?.url
+              );
+              const overridden = applyProductImageOverrides(attr.Title || "", [
+                cmsImage,
+              ]).filter(Boolean);
+              return overridden[0] || cmsImage;
+            })(),
           };
         });
 
